@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/images/og-portfolio.png" alt="Gabriel Souza (@gavicoding) portfolio cover" width="100%" />
+</p>
+
 # 🌐 gavicoding.github.io
 
 [![CI](https://github.com/gavicoding/gavicoding.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/gavicoding/gavicoding.github.io/actions/workflows/ci.yml)
