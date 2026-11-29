@@ -2789,6 +2789,161 @@ document.addEventListener("DOMContentLoaded", () => {
     window.setTimeout(blink, 2400);
   }
 
+  // Interactive buddy tap: on phones toggles the bubble compact/expanded; on desktop plays a glint reaction
+  const buddyBox = document.getElementById("buddy");
+  if (buddyBox) {
+    buddyBox.addEventListener("click", () => {
+      if (window.matchMedia("(max-width: 720px)").matches) {
+        buddyBox.classList.toggle("is-collapsed");
+      }
+      if (!prefersReduced) {
+        const prevMood = document.documentElement.getAttribute("data-buddy") || "smile";
+        document.documentElement.setAttribute("data-buddy", prevMood === "glint" ? "smile" : "glint");
+        window.setTimeout(() => {
+          document.documentElement.setAttribute("data-buddy", BUDDY_MOODS[buddySection] || prevMood);
+        }, 850);
+      }
+    });
+  }
+
+  // ---- ASCII portrait: code-formation build-up + subtle living motion (blink, glasses glint, live code pulse) ----
+  const asciiEl = document.querySelector(".ascii-portrait");
+  if (asciiEl && !prefersReduced) {
+    const rawAscii = asciiEl.textContent.replace(/^\r?\n/, "").replace(/\s+$/, "");
+    const asciiLines = rawAscii.split(/\r?\n/);
+    const totalRows = asciiLines.length;
+    const codeGlyphs = "01/<>{}=+*#%@:-";
+    let forming = false;
+    let rafId = 0;
+
+    function renderLines(lines) {
+      asciiEl.textContent = lines.join("\n");
+    }
+
+    function playAsciiFormation() {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      forming = true;
+      asciiEl.classList.add("is-forming");
+      const start = performance.now();
+      const duration = 1350;
+
+      function step(now) {
+        const progress = Math.min(1, (now - start) / duration);
+        const head = progress * (totalRows + 2.2);
+        const out = [];
+        for (let r = 0; r < totalRows; r += 1) {
+          const line = asciiLines[r];
+          if (r < Math.floor(head) - 2) {
+            out.push(line);
+          } else if (r <= Math.floor(head)) {
+            const rowFrac = Math.min(1, Math.max(0, (head - r) / 2.2));
+            const settled = Math.floor(line.length * rowFrac);
+            let built = "";
+            for (let c = 0; c < line.length; c += 1) {
+              const ch = line[c];
+              if (ch === " ") {
+                built += " ";
+              } else if (c < settled) {
+                built += ch;
+              } else if (c === settled && r === Math.floor(head)) {
+                built += "_";
+              } else {
+                built += codeGlyphs[(r * 7 + c * 13 + Math.floor(now / 45)) % codeGlyphs.length];
+              }
+            }
+            out.push(built);
+          } else {
+            out.push("");
+          }
+        }
+        renderLines(out);
+        if (progress < 1) {
+          rafId = window.requestAnimationFrame(step);
+        } else {
+          forming = false;
+          rafId = 0;
+          asciiEl.classList.remove("is-forming");
+          renderLines(asciiLines);
+        }
+      }
+      rafId = window.requestAnimationFrame(step);
+    }
+
+    function playAsciiBlink() {
+      if (forming || document.hidden || totalRows < 8) return;
+      const frame = asciiLines.slice();
+      frame[5] = frame[5].replace(/[+%*]/g, "-");
+      frame[6] = frame[6].replace(/[#=+*]/g, "-");
+      renderLines(frame);
+      window.setTimeout(() => {
+        if (!forming) renderLines(asciiLines);
+      }, 180);
+    }
+
+    function playAsciiGlint() {
+      if (forming || document.hidden || totalRows < 8) return;
+      const lensCols = [10, 13, 17, 20];
+      asciiEl.classList.add("is-glint");
+      lensCols.forEach((col, idx) => {
+        window.setTimeout(() => {
+          if (forming) return;
+          const frame = asciiLines.slice();
+          [5, 6].forEach((rowIdx) => {
+            const chars = frame[rowIdx].split("");
+            if (col < chars.length && chars[col] !== " ") chars[col] = "*";
+            if (col + 1 < chars.length && chars[col + 1] !== " ") chars[col + 1] = "+";
+            frame[rowIdx] = chars.join("");
+          });
+          renderLines(frame);
+        }, idx * 70);
+      });
+      window.setTimeout(() => {
+        asciiEl.classList.remove("is-glint");
+        if (!forming) renderLines(asciiLines);
+      }, lensCols.length * 70 + 120);
+    }
+
+    function playAsciiCodePulse() {
+      if (forming || document.hidden || totalRows < 14) return;
+      const pulseChars = "01/<>+";
+      const frame = asciiLines.slice();
+      for (let r = 11; r < totalRows; r += 1) {
+        const chars = frame[r].split("");
+        for (let k = 0; k < 2; k += 1) {
+          const idx = Math.floor(Math.random() * chars.length);
+          if (chars[idx] && chars[idx] !== " ") {
+            chars[idx] = pulseChars[Math.floor(Math.random() * pulseChars.length)];
+          }
+        }
+        frame[r] = chars.join("");
+      }
+      renderLines(frame);
+      window.setTimeout(() => {
+        if (!forming) renderLines(asciiLines);
+      }, 240);
+    }
+
+    let lifeTurn = 0;
+    function scheduleAsciiLife() {
+      window.setTimeout(() => {
+        if (!forming && !document.hidden) {
+          const mod = lifeTurn % 3;
+          if (mod === 0) playAsciiBlink();
+          else if (mod === 1) playAsciiGlint();
+          else playAsciiCodePulse();
+          lifeTurn += 1;
+        }
+        scheduleAsciiLife();
+      }, 2400 + Math.random() * 1900);
+    }
+
+    asciiEl.addEventListener("click", playAsciiFormation);
+    window.setTimeout(() => {
+      playAsciiFormation();
+      scheduleAsciiLife();
+    }, 180);
+  }
+
   // Active nav highlight & reveal animations
   const revealEls = document.querySelectorAll(".reveal");
   if (prefersReduced || typeof IntersectionObserver === "undefined") {
