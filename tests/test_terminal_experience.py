@@ -175,11 +175,13 @@ class TestVideos(unittest.TestCase):
 class TestSeo(unittest.TestCase):
     def test_bilingual_keywords_in_title_description_and_og(self):
         title = re.search(r"<title>(.*?)</title>", HTML).group(1)
+        og_title = tags("meta", property="og:title")[0]["content"]
         desc = tags("meta", name="description")[0]["content"]
         og_desc = tags("meta", property="og:description")[0]["content"]
-        for text in (title, desc):
-            self.assertIn("IT Automation" if text is title else "IT automation", text)
-        self.assertIn("Automação de TI", title)
+        self.assertEqual(title, "Gavicoding | Gabriel Souza")
+        self.assertIn("IT Automation", og_title)
+        self.assertIn("Automação de TI", og_title)
+        self.assertIn("IT automation", desc)
         for term in ("DevOps", "SQL Server", "Active Directory", "LGPD", "infraestrutura", "proteção de dados"):
             self.assertIn(term, desc)
         self.assertIn("Automação de TI", og_desc)
