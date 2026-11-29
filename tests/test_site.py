@@ -52,7 +52,7 @@ class TestPortfolioSite(unittest.TestCase):
     def test_html_structure_assets_and_repo_links(self):
         html_text = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertTrue(html_text.lower().lstrip().startswith("<!doctype html>"))
-        self.assertRegex(html_text, r"<title>Gabriel Souza [^<]*gavicoding</title>")
+        self.assertRegex(html_text, r"<title>Gavicoding [^<]*Gabriel Souza[^<]*</title>")
 
         parser = PortfolioHTMLParser()
         parser.feed(html_text)
