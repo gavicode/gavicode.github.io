@@ -36,7 +36,7 @@ const TRANSLATIONS = {
     hero_title:
       "I automate the IT work nobody should be doing by hand, and keep the data safe along the way.",
     hero_subtitle:
-      "I'm Gabriel Souza. I run IT for an operation with around 80 sites: I write the automations (Python, TypeScript, SQL Server, C#), keep Windows and Linux servers healthy, lead new system rollouts as Product Owner and act as DPO under Brazil's data protection law (LGPD). Below you can try live simulations, watch 30-second demos and read real cases.",
+      "I'm Gabriel Souza. I work in IT for an operation with around 80 sites: I build automations (Python, TypeScript, SQL Server, C#), help keep Windows and Linux servers healthy, lead system rollouts as Product Owner and act as DPO under Brazil's data protection law (LGPD). Below you can try live simulations, watch 30-second demos and read real cases.",
     cta_lab: "Try the live lab",
     cta_github: "GitHub",
     cta_linkedin: "LinkedIn",
@@ -323,7 +323,7 @@ const TRANSLATIONS = {
     tl1_period: "Aug 2021 - Present",
     tl1_title: "IT Administrator, DPO (LGPD) & Solutions Product Owner (PO)",
     tl1_body:
-      "I lead system rollouts from start to finish, own the backlog as PO, manage access on Windows Server and Active Directory, handle level 2 remote support, write automations in Python, TypeScript and SQL, and run LGPD compliance across about 80 sites.",
+      "I lead system rollouts from start to finish, manage the backlog as PO, work on Windows Server and Active Directory access, level 2 remote support, automations in Python, TypeScript and SQL, and LGPD compliance across about 80 sites.",
     tl2_period: "Apr 2021 - Aug 2021",
     tl2_title: "Senior IT Assistant: Information Security, LGPD & Level 2 Support",
     tl2_body:
@@ -390,7 +390,7 @@ const TRANSLATIONS = {
     hero_title:
       "Automatizo o trabalho de TI que ninguém deveria fazer à mão, sem descuidar da proteção dos dados.",
     hero_subtitle:
-      "Sou Gabriel Souza. Cuido da TI de uma operação com cerca de 80 unidades: escrevo as automações (Python, TypeScript, SQL Server, C#), mantenho os servidores Windows e Linux funcionando, conduzo a implantação de sistemas novos como Product Owner e atuo como DPO, o encarregado de dados da LGPD. Aqui embaixo dá para testar simulações, assistir vídeos de 30 segundos e ler casos reais.",
+      "Sou Gabriel Souza. Atuo na TI de uma operação com cerca de 80 unidades: desenvolvo automações (Python, TypeScript, SQL Server, C#), ajudo a manter servidores Windows e Linux no ar, conduzo a implantação de sistemas novos como Product Owner e atuo como DPO, o encarregado de dados da LGPD. Aqui embaixo dá para testar simulações, assistir vídeos de 30 segundos e ler casos reais.",
     cta_lab: "Testar o laboratório",
     cta_github: "GitHub",
     cta_linkedin: "LinkedIn",
@@ -677,7 +677,7 @@ const TRANSLATIONS = {
     tl1_period: "Ago 2021 - Atual",
     tl1_title: "Administrador de TI, DPO (LGPD) e Product Owner de soluções",
     tl1_body:
-      "Conduzo a implantação de sistemas do começo ao fim, cuido do backlog como PO, dos acessos no Windows Server e no Active Directory, do suporte N2 remoto, das automações em Python, TypeScript e SQL e da adequação à LGPD em cerca de 80 unidades.",
+      "Conduzo a implantação de sistemas do começo ao fim, atuo no backlog como PO, nos acessos no Windows Server e no Active Directory, no suporte N2 remoto, nas automações em Python, TypeScript e SQL e na adequação à LGPD em cerca de 80 unidades.",
     tl2_period: "Abr 2021 - Ago 2021",
     tl2_title: "Auxiliar de TI Sênior: segurança da informação, LGPD e suporte N2",
     tl2_body:
