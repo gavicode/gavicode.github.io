@@ -2304,12 +2304,63 @@ h4 {
 }
 
 .ascii-portrait {
+  position: relative;
   margin: 0;
   font-size: 7.4px;
   line-height: 1.12;
   color: var(--accent);
   text-shadow: 0 0 6px color-mix(in srgb, var(--accent) 45%, transparent);
   user-select: none;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  background: rgba(11, 18, 13, 0.55);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  animation: asciiBreath 4.2s ease-in-out infinite;
+}
+
+.ascii-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(74, 222, 128, 0.14) 50%,
+    transparent 100%
+  );
+  height: 28%;
+  transform: translateY(-120%);
+  animation: asciiScan 5.5s linear infinite;
+}
+
+.ascii-portrait.is-forming {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 18px rgba(74, 222, 128, 0.18);
+}
+
+.ascii-portrait.is-glint {
+  text-shadow: 0 0 12px rgba(103, 232, 249, 0.85), 0 0 6px rgba(74, 222, 128, 0.65);
+}
+
+@keyframes asciiBreath {
+  0%, 100% {
+    transform: translateY(0);
+    filter: brightness(1);
+  }
+  50% {
+    transform: translateY(-1.5px);
+    filter: brightness(1.09);
+  }
+}
+
+@keyframes asciiScan {
+  0% { transform: translateY(-120%); opacity: 0; }
+  12% { opacity: 0.9; }
+  88% { opacity: 0.7; }
+  100% { transform: translateY(420%); opacity: 0; }
 }
 
 [data-theme="light"] .ascii-portrait {
@@ -2450,24 +2501,24 @@ h4 {
   50% { background-position: 80% 0; }
 }
 
-/* the companion lives in the right gutter on wide screens */
+/* the companion lives in the right gutter on desktop and docks cleanly on mobile */
 .buddy {
   position: fixed;
   right: 14px;
   bottom: 18px;
   z-index: 70;
   width: 128px;
-  display: none;
+  display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 8px;
   pointer-events: none;
 }
 
-@media (min-width: 1400px) {
-  .buddy {
-    display: flex;
-  }
+.buddy-frame,
+.buddy-bubble {
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 .buddy-frame {
@@ -2476,6 +2527,39 @@ h4 {
   border-radius: 8px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
   overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.buddy-frame:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+body.theater-open .buddy {
+  display: none;
+}
+
+@media (max-width: 1399px) and (min-width: 721px) {
+  .buddy {
+    right: 10px;
+    bottom: 14px;
+    width: 104px;
+    gap: 6px;
+  }
+
+  .sprite-buddy {
+    width: 88px;
+    height: 88px;
+  }
+
+  .buddy-bar em {
+    font-size: 0.56rem;
+  }
+
+  .buddy-bubble {
+    font-size: 0.64rem;
+    padding: 6px 7px;
+  }
 }
 
 .buddy-bar {
@@ -2811,7 +2895,9 @@ ul.pill-list {
   }
 
   .buddy-caret,
-  .js .prompt-line.is-typing::after {
+  .js .prompt-line.is-typing::after,
+  .ascii-portrait,
+  .ascii-portrait::after {
     animation: none !important;
   }
 
@@ -2879,16 +2965,83 @@ main section[id] {
 
 @media (max-width: 720px) {
   .ascii-portrait {
-    display: none;
+    display: block;
+    font-size: 6.2px;
+    justify-self: start;
+    padding: 8px 10px;
+    max-width: 100%;
   }
 
   .sprite-hero {
-    display: block;
-    width: 112px;
-    height: 112px;
-    border: 1px solid var(--border-strong);
-    border-radius: 6px;
-    background-color: #0a0e0b;
+    display: none;
+  }
+
+  .buddy {
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+    max-width: calc(100vw - 20px);
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .buddy-frame {
+    width: 74px;
+    flex: 0 0 auto;
+    border-radius: 10px;
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border-strong));
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  }
+
+  .buddy-bar {
+    padding: 3px 5px;
+    gap: 3px;
+  }
+
+  .buddy-bar span {
+    width: 4px;
+    height: 4px;
+  }
+
+  .buddy-bar em {
+    display: none;
+  }
+
+  .sprite-buddy {
+    width: 52px;
+    height: 52px;
+  }
+
+  .buddy-status {
+    padding: 2px 3px 4px;
+    font-size: 0.48rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .buddy-bubble {
+    max-width: min(195px, calc(100vw - 104px));
+    padding: 6px 9px;
+    font-size: 0.66rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  .buddy-bubble::after {
+    display: none;
+  }
+
+  .buddy.is-collapsed .buddy-bubble {
+    display: none;
+  }
+
+  .footer {
+    padding-bottom: 88px;
   }
 
   .neofetch-info dl > div {
