@@ -1,18 +1,18 @@
 <p align="center">
-  <img src="assets/images/og-portfolio.png" alt="Gabriel Souza (@gavicoding) portfolio cover" width="100%" />
+  <img src="assets/images/og-portfolio.png" alt="Gabriel Souza (@gavicode) portfolio cover" width="100%" />
 </p>
 
-# 🌐 gavicoding.github.io
+# 🌐 gavicode.github.io
 
-[![CI](https://github.com/gavicoding/gavicoding.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/gavicoding/gavicoding.github.io/actions/workflows/ci.yml)
+[![CI](https://github.com/gavicode/gavicode.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/gavicode/gavicode.github.io/actions/workflows/ci.yml)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](index.html)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](assets/styles.css)
 [![JavaScript](https://img.shields.io/badge/Vanilla_JS-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](assets/app.js)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**Live Portfolio & Interactive Resume:** **[https://gavicoding.github.io](https://gavicoding.github.io)**
+**Live Portfolio & Interactive Resume:** **[https://gavicode.github.io](https://gavicode.github.io)**
 
-Official bilingual (`EN` / `PT-BR`) portfolio website of **Gabriel Souza (`@gavicoding`)**, built with zero runtime frameworks: pure semantic **HTML5**, responsive mobile-first **CSS3** (`prefers-reduced-motion` aware), and **Vanilla JavaScript** with no build step.
+Official bilingual (`EN` / `PT-BR`) portfolio website of **Gabriel Souza (`@gavicode`)**, built with zero runtime frameworks: pure semantic **HTML5**, responsive mobile-first **CSS3** (`prefers-reduced-motion` aware), and **Vanilla JavaScript** with no build step.
 
 ---
 

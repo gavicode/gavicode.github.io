@@ -194,7 +194,7 @@ class TestSeo(unittest.TestCase):
         data = json.loads(PARSED.ld_json[0])
         self.assertEqual(data["@type"], "Person")
         self.assertEqual(data["name"], "Gabriel Souza")
-        self.assertIn("https://github.com/gavicoding", data["sameAs"])
+        self.assertIn("https://github.com/gavicode", data["sameAs"])
         self.assertIn("https://www.linkedin.com/in/gabrielvsouza/", data["sameAs"])
         about = " ".join(data["knowsAbout"])
         for term in ("IT automation", "Automação de TI", "Encarregado de dados", "Data Protection Officer", "SQL Server"):

@@ -76,7 +76,7 @@ class TestPortfolioSite(unittest.TestCase):
             )
 
         self.assertTrue((ROOT / "assets" / "images" / "og-portfolio.png").is_file())
-        self.assertIn("https://gavicoding.github.io/assets/images/og-portfolio.png", html_text)
+        self.assertIn("https://gavicode.github.io/assets/images/og-portfolio.png", html_text)
         self.assertIn("https://www.linkedin.com/in/gabrielvsouza/", parser.hrefs)
 
         required_ids = (
@@ -134,7 +134,7 @@ class TestPortfolioSite(unittest.TestCase):
         )
         all_hrefs = "\n".join(parser.hrefs)
         for repo in expected_repos:
-            self.assertIn(f"https://github.com/gavicoding/{repo}", all_hrefs)
+            self.assertIn(f"https://github.com/gavicode/{repo}", all_hrefs)
 
     def test_css_variables_themes_responsive_and_reduced_motion(self):
         css_text = (ROOT / "assets" / "styles.css").read_text(encoding="utf-8")
