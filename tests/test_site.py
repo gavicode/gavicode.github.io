@@ -54,7 +54,7 @@ class TestPortfolioSite(unittest.TestCase):
         self.assertTrue(html_text.lower().lstrip().startswith("<!doctype html>"))
         self.assertEqual(
             re.search(r"<title>(.*?)</title>", html_text).group(1),
-            "Gavicoding | Gabriel Souza",
+            "GaviCode | Gabriel Souza",
         )
 
         parser = PortfolioHTMLParser()
