@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="'Segoe UI', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e15"/><stop offset="1" stop-color="#0c1320"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.1" r="0.6">
+      <stop offset="0" stop-color="#3ddc84" stop-opacity="0.10"/><stop offset="1" stop-color="#3ddc84" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101827"/><stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+
+  <!-- ================= COLUNA ESQUERDA ================= -->
+  <g>
+    <rect x="80" y="252" width="340" height="66" rx="12" fill="#0e1622" stroke="#24344a" stroke-width="1.5"/>
+    <text x="104" y="293" font-family="Consolas, monospace" font-size="24" fill="#3ddc84" font-weight="700">&lt;/&gt;</text>
+    <text x="150" y="293" font-family="Consolas, monospace" font-size="26" fill="#dbe6f2" font-weight="700">gavicode.github.io</text>
+
+    <text x="82" y="372" font-size="22" fill="#3ddc84" font-weight="700" letter-spacing="3">PROJETO OPEN-SOURCE · EN / PT-BR</text>
+
+    <text x="78" y="470" font-size="84" fill="#ffffff" font-weight="800">Portfólio Técnico</text>
+    <text x="78" y="560" font-size="84" fill="#ffffff" font-weight="800">Bilíngue</text>
+
+    <text x="82" y="620" font-size="28" fill="#93a3b5">Engenharia de TI, DevOps, Product Ownership</text>
+    <text x="82" y="656" font-size="28" fill="#93a3b5">(PO) &amp; DPO (LGPD/GDPR) — vitrine interativa</text>
+    <text x="82" y="692" font-size="28" fill="#93a3b5">bilíngue, sem dependências.</text>
+
+    <!-- chips 2x2 -->
+    <g font-size="23" font-weight="600" fill="#e8eef5">
+      <rect x="80" y="712" width="300" height="62" rx="12" fill="#0e1622" stroke="#24344a"/>
+      <circle cx="112" cy="743" r="6" fill="#3ddc84"/><text x="132" y="752">Terminal CLI Interativo</text>
+      <rect x="400" y="712" width="300" height="62" rx="12" fill="#0e1622" stroke="#24344a"/>
+      <circle cx="432" cy="743" r="6" fill="#3ddc84"/><text x="452" y="752">Lab DLP LGPD ao Vivo</text>
+      <rect x="80" y="788" width="300" height="62" rx="12" fill="#0e1622" stroke="#24344a"/>
+      <circle cx="112" cy="819" r="6" fill="#3ddc84"/><text x="132" y="828">Topologia SVG Animada</text>
+      <rect x="400" y="788" width="300" height="62" rx="12" fill="#0e1622" stroke="#24344a"/>
+      <circle cx="432" cy="819" r="6" fill="#3ddc84"/><text x="452" y="828">7 Vídeos Demo 1080p60</text>
+    </g>
+
+    <text x="82" y="905" font-family="Consolas, monospace" font-size="26" fill="#6b8aff" font-weight="600">HTML5 · CSS3 · Vanilla JS · GitHub Actions CI</text>
+  </g>
+
+  <!-- ================= JANELA DO NAVEGADOR (DIREITA) ================= -->
+  <g>
+    <rect x="812" y="214" width="1030" height="700" rx="18" fill="url(#win)" stroke="#223246" stroke-width="2"/>
+    <!-- barra -->
+    <path d="M812 232 a18 18 0 0 1 18 -18 h994 a18 18 0 0 1 18 18 v40 h-1030 z" fill="#0d1726"/>
+    <circle cx="846" cy="252" r="8" fill="#fb7185"/><circle cx="874" cy="252" r="8" fill="#fbbf24"/><circle cx="902" cy="252" r="8" fill="#3ddc84"/>
+    <rect x="1150" y="236" width="360" height="34" rx="9" fill="#0a111d" stroke="#243348"/>
+    <text x="1330" y="259" text-anchor="middle" font-family="Consolas, monospace" font-size="19" fill="#9fb3c8">https://gavicode.github.io</text>
+    <rect x="1700" y="235" width="120" height="36" rx="10" fill="#0c2a1a" stroke="#1f6b43"/>
+    <text x="1760" y="259" text-anchor="middle" font-size="17" fill="#49e08a" font-weight="700">HTTP 200 · LIVE</text>
+    <line x1="812" y1="292" x2="1842" y2="292" stroke="#1a2740"/>
+
+    <!-- nav -->
+    <text x="844" y="332" font-family="Consolas, monospace" font-size="20" fill="#3ddc84" font-weight="700">&lt;/&gt;</text>
+    <text x="884" y="332" font-size="22" fill="#ffffff" font-weight="700">Gabriel Souza</text>
+    <text x="1052" y="332" font-size="21" fill="#7f8ea1">@gavicode</text>
+    <text x="1842" y="332" text-anchor="end" font-size="18" fill="#8595a8">Lab ao Vivo   Vídeos   DPO &amp; LGPD   Projetos   Stack   Contato   ☰</text>
+
+    <!-- badge -->
+    <rect x="844" y="360" width="470" height="36" rx="18" fill="#0c2a1a" stroke="#1f6b43"/>
+    <circle cx="868" cy="378" r="5" fill="#3ddc84"/>
+    <text x="884" y="384" font-size="17" fill="#49e08a" font-weight="700" letter-spacing="1">REMOTO · ASYNC-FIRST · BRASIL &amp; EXTERIOR</text>
+
+    <!-- hero -->
+    <g fill="#ffffff" font-size="46" font-weight="800">
+      <text x="844" y="452">Engenharia de</text>
+      <text x="844" y="506">automações resilientes,</text>
+      <text x="844" y="560">infraestrutura</text>
+      <text x="844" y="614">Windows/Linux e</text>
+      <text x="844" y="668">governança de privacidade.</text>
+    </g>
+
+    <!-- paragrafo -->
+    <g fill="#8d9cb0" font-size="20">
+      <text x="844" y="720">Sou Gabriel Souza: Engenheiro de Automação de TI, DevOps e Software,</text>
+      <text x="844" y="748">Product Owner (PO) de Soluções e DPO (LGPD/GDPR). Python, TypeScript,</text>
+      <text x="844" y="776">T-SQL, C# (.NET), Docker, Windows Server e Active Directory.</text>
+    </g>
+
+    <!-- botoes -->
+    <rect x="844" y="812" width="300" height="52" rx="12" fill="#6366f1"/>
+    <text x="994" y="845" text-anchor="middle" font-size="20" fill="#ffffff" font-weight="700">Testar Laboratório Interativo</text>
+    <rect x="1162" y="812" width="118" height="52" rx="12" fill="#0e1622" stroke="#2a3b50"/>
+    <text x="1221" y="845" text-anchor="middle" font-size="20" fill="#e8eef5" font-weight="600">GitHub</text>
+    <rect x="1298" y="812" width="130" height="52" rx="12" fill="#0e1622" stroke="#2a3b50"/>
+    <text x="1363" y="845" text-anchor="middle" font-size="20" fill="#e8eef5" font-weight="600">LinkedIn</text>
+
+    <!-- terminal (card interno) -->
+    <rect x="1372" y="356" width="452" height="276" rx="12" fill="#0a111d" stroke="#223348"/>
+    <rect x="1372" y="356" width="452" height="34" rx="12" fill="#0d1726"/>
+    <rect x="1372" y="376" width="452" height="14" fill="#0d1726"/>
+    <circle cx="1392" cy="373" r="5" fill="#fb7185"/><circle cx="1410" cy="373" r="5" fill="#fbbf24"/><circle cx="1428" cy="373" r="5" fill="#3ddc84"/>
+    <text x="1600" y="379" text-anchor="middle" font-family="Consolas, monospace" font-size="15" fill="#8595a8">gavicode@prod:~</text>
+    <rect x="1740" y="362" width="76" height="22" rx="6" fill="#0c2a1a"/>
+    <text x="1778" y="378" text-anchor="middle" font-size="12" fill="#49e08a" font-weight="700">CLI INTERATIVO</text>
+    <g font-family="Consolas, monospace" font-size="15">
+      <text x="1390" y="418" fill="#49e08a">$ whoami --profile</text>
+      <text x="1390" y="444" fill="#b9c6d6">Gabriel Souza (@gavicode) | Adm. de TI,</text>
+      <text x="1390" y="466" fill="#b9c6d6">DevOps, PO de Soluções &amp; DPO (LGPD/GDPR)</text>
+      <text x="1390" y="488" fill="#8595a8">Foco: Python, TypeScript, Next.js, T-SQL,</text>
+      <text x="1390" y="510" fill="#8595a8">C# (.NET), Docker, Windows Server &amp; AD</text>
+      <text x="1390" y="532" fill="#8595a8">Info &amp; Cibersegurança (UTFPR)</text>
+    </g>
+    <g font-size="13" fill="#9fb3c8">
+      <rect x="1390" y="548" width="66" height="26" rx="6" fill="#0e1826" stroke="#243449"/><text x="1423" y="566" text-anchor="middle">whoami</text>
+      <rect x="1464" y="548" width="48" height="26" rx="6" fill="#0e1826" stroke="#243449"/><text x="1488" y="566" text-anchor="middle">dpo</text>
+      <rect x="1520" y="548" width="56" height="26" rx="6" fill="#0e1826" stroke="#243449"/><text x="1548" y="566" text-anchor="middle">infra</text>
+      <rect x="1584" y="548" width="78" height="26" rx="6" fill="#0e1826" stroke="#243449"/><text x="1623" y="566" text-anchor="middle">projects</text>
+    </g>
+    <rect x="1390" y="586" width="320" height="30" rx="7" fill="#0e1826" stroke="#223348"/>
+    <text x="1402" y="606" font-family="Consolas, monospace" font-size="14" fill="#5b6b7e">$ Digite 'help', 'dpo', 'infra'...</text>
+    <rect x="1724" y="586" width="90" height="30" rx="7" fill="#6366f1"/>
+    <text x="1769" y="606" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">Executar</text>
+  </g>
+</svg>
