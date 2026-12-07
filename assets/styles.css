@@ -2174,7 +2174,7 @@ h4 {
   opacity: 1;
 }
 
-/* ---- prompt lines: "gabriel@gavicoding:~$ ls -la ~/projects  # comment" ---- */
+/* ---- prompt lines: "gabriel@gavicode:~$ ls -la ~/projects  # comment" ---- */
 .prompt-line {
   margin: 0 0 10px;
   font-family: var(--font-mono);

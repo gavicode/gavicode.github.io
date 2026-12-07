@@ -1,6 +1,6 @@
 // SQL Casebook: real SQL Server fixes, rebuilt with generic names and fictional data.
 // Every "after" snippet runs on SQL Server 2022 in the CI of tsql-retail-ops-analytics.
-const SQL_REPO = "https://github.com/gavicoding/tsql-retail-ops-analytics/blob/main/";
+const SQL_REPO = "https://github.com/gavicode/tsql-retail-ops-analytics/blob/main/";
 
 const SQL_CASES = [
   {

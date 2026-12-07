@@ -348,7 +348,7 @@ const TRANSLATIONS = {
     contact_title: "Let's talk",
     contact_desc:
       "I'm open to remote roles, in Brazil or abroad, in IT automation, backend development, system rollouts (PO), DevOps and infrastructure, and privacy and security (DPO / AppSec).",
-    contact_github: "Visit GitHub (@gavicoding)",
+    contact_github: "Visit GitHub (@gavicode)",
     contact_linkedin: "Connect on LinkedIn",
     contact_copy_email: "Copy Email (gavicoding@gmail.com)",
     footer_note: "Handmade with HTML, CSS & plain JavaScript · Hosted on GitHub Pages",
@@ -702,7 +702,7 @@ const TRANSLATIONS = {
     contact_title: "Vamos conversar",
     contact_desc:
       "Estou aberto a vagas remotas, no Brasil ou fora, em automação de TI, desenvolvimento backend, implantação de sistemas (PO), DevOps e infraestrutura, e privacidade e segurança (DPO / AppSec).",
-    contact_github: "Ver o GitHub (@gavicoding)",
+    contact_github: "Ver o GitHub (@gavicode)",
     contact_linkedin: "Conectar no LinkedIn",
     contact_copy_email: "Copiar E-mail (gavicoding@gmail.com)",
     footer_note: "Feito à mão com HTML, CSS e JavaScript puro · Hospedado no GitHub Pages",
@@ -720,7 +720,7 @@ const TERMINAL_DATA = {
     ],
     whoami: [
       "$ whoami --profile",
-      "Gabriel Souza (@gavicoding) | IT Admin, DevOps, Solutions PO & DPO (LGPD/GDPR)",
+      "Gabriel Souza (@gavicode) | IT Admin, DevOps, Solutions PO & DPO (LGPD/GDPR)",
       "Focus: Python, TypeScript, Next.js, T-SQL, C# (.NET), Docker, Windows Server & AD",
       "Education: B.Sc. Computer Science | MBA Process Mgmt | Postgrad InfoSec & Cybersecurity (UTFPR)",
       "Volunteering: Security Committee Member at APDADOS® (since 2021)",
@@ -797,7 +797,7 @@ const TERMINAL_DATA = {
     contact: [
       "$ contact --links",
       "Email:    gavicoding@gmail.com",
-      "GitHub:   https://github.com/gavicoding",
+      "GitHub:   https://github.com/gavicode",
       "LinkedIn: https://www.linkedin.com/in/gabrielvsouza/",
     ],
     unknown: (cmd) => [
@@ -813,7 +813,7 @@ const TERMINAL_DATA = {
     ],
     whoami: [
       "$ whoami --profile",
-      "Gabriel Souza (@gavicoding) | Adm. de TI, DevOps, PO de Soluções & DPO (LGPD/GDPR)",
+      "Gabriel Souza (@gavicode) | Adm. de TI, DevOps, PO de Soluções & DPO (LGPD/GDPR)",
       "Foco: Python, TypeScript, Next.js, T-SQL, C# (.NET), Docker, Windows Server & AD",
       "Formação: Ciência da Computação | MBA Processos | Pós Seg. Info & Cibersegurança (UTFPR)",
       "Voluntariado: Membro do Comitê de Segurança da APDADOS® (desde 2021)",
@@ -890,7 +890,7 @@ const TERMINAL_DATA = {
     contact: [
       "$ contact --links",
       "E-mail:   gavicoding@gmail.com",
-      "GitHub:   https://github.com/gavicoding",
+      "GitHub:   https://github.com/gavicode",
       "LinkedIn: https://www.linkedin.com/in/gabrielvsouza/",
     ],
     unknown: (cmd) => [
@@ -1047,7 +1047,7 @@ const DEMO_VIDEOS = [
     verticalPoster: "assets/videos/vertical/pii-screenshot-guard.webp",
     verticalDuration: "0:43",
     duration: "0:30",
-    href: "https://github.com/gavicoding/pii-screenshot-guard",
+    href: "https://github.com/gavicode/pii-screenshot-guard",
     external: true,
     en: {
       tag: "pii-screenshot-guard · Python · OCR",
@@ -1068,7 +1068,7 @@ const DEMO_VIDEOS = [
     verticalPoster: "assets/videos/vertical/queue-health-watchdog.webp",
     verticalDuration: "0:43",
     duration: "0:30",
-    href: "https://github.com/gavicoding/queue-health-watchdog",
+    href: "https://github.com/gavicode/queue-health-watchdog",
     external: true,
     en: {
       tag: "queue-health-watchdog · TypeScript",
@@ -1086,7 +1086,7 @@ const DEMO_VIDEOS = [
     mp4: "assets/videos/03-infra-ops-playbook.mp4",
     poster: "assets/videos/posters/03-infra-ops-playbook.jpg",
     duration: "0:30",
-    href: "https://github.com/gavicoding/infra-ops-playbook",
+    href: "https://github.com/gavicode/infra-ops-playbook",
     external: true,
     en: {
       tag: "infra-ops-playbook · PowerShell · Bash",
@@ -1104,7 +1104,7 @@ const DEMO_VIDEOS = [
     mp4: "assets/videos/04-tsql-retail-ops-analytics.mp4",
     poster: "assets/videos/posters/04-tsql-retail-ops-analytics.jpg",
     duration: "0:30",
-    href: "https://github.com/gavicoding/tsql-retail-ops-analytics",
+    href: "https://github.com/gavicode/tsql-retail-ops-analytics",
     external: true,
     en: {
       tag: "tsql-retail-ops-analytics · T-SQL",
@@ -1125,7 +1125,7 @@ const DEMO_VIDEOS = [
     verticalPoster: "assets/videos/vertical/otimizapc.webp",
     verticalDuration: "0:43",
     duration: "0:30",
-    href: "https://github.com/gavicoding/OtimizaPC",
+    href: "https://github.com/gavicode/OtimizaPC",
     external: true,
     en: {
       tag: "OtimizaPC · C# · .NET 8",
@@ -1143,7 +1143,7 @@ const DEMO_VIDEOS = [
     mp4: "assets/videos/06-thunderbird-outlook.mp4",
     poster: "assets/videos/posters/06-thunderbird-outlook.jpg",
     duration: "0:30",
-    href: "https://github.com/gavicoding/Thunderbird-Outlook",
+    href: "https://github.com/gavicode/Thunderbird-Outlook",
     external: true,
     en: {
       tag: "Thunderbird-Outlook · Python",
@@ -1200,7 +1200,7 @@ const DEMO_VIDEOS = [
     verticalPoster: "assets/videos/vertical/nfe-toolkit.webp",
     verticalDuration: "0:43",
     duration: "0:30",
-    href: "https://github.com/gavicoding/nfe-toolkit",
+    href: "https://github.com/gavicode/nfe-toolkit",
     external: true,
     en: {
       tag: "nfe-toolkit · Python · CLI",
@@ -1221,7 +1221,7 @@ const DEMO_VIDEOS = [
     verticalPoster: "assets/videos/vertical/ad-access-audit.webp",
     verticalDuration: "0:43",
     duration: "0:30",
-    href: "https://github.com/gavicoding/ad-access-audit",
+    href: "https://github.com/gavicode/ad-access-audit",
     external: true,
     en: {
       tag: "ad-access-audit · PowerShell · read-only",
@@ -1242,7 +1242,7 @@ const DEMO_VIDEOS = [
     verticalPoster: "assets/videos/vertical/auditor-ibs-cbs.webp",
     verticalDuration: "0:43",
     duration: "0:30",
-    href: "https://gavicoding.github.io/auditor-ibs-cbs/",
+    href: "https://gavicode.github.io/auditor-ibs-cbs/",
     external: true,
     en: {
       tag: "auditor-ibs-cbs · Python · JavaScript · SQL",
@@ -1263,7 +1263,7 @@ const DEMO_VIDEOS = [
     verticalPoster: "assets/videos/vertical/lgpd-ropa-kit.webp",
     verticalDuration: "0:43",
     duration: "0:30",
-    href: "https://github.com/gavicoding/lgpd-ropa-kit",
+    href: "https://github.com/gavicode/lgpd-ropa-kit",
     external: true,
     en: {
       tag: "lgpd-ropa-kit · Python · YAML",
@@ -1284,7 +1284,7 @@ const DEMO_VIDEOS = [
     verticalPoster: "assets/videos/vertical/odata-incremental-sync.webp",
     verticalDuration: "0:43",
     duration: "0:30",
-    href: "https://github.com/gavicoding/odata-incremental-sync",
+    href: "https://github.com/gavicode/odata-incremental-sync",
     external: true,
     en: {
       tag: "odata-incremental-sync · Python · MySQL · PostgreSQL",
@@ -1305,7 +1305,7 @@ const DEMO_VIDEOS = [
     verticalPoster: "assets/videos/vertical/agent-mcp-guard.webp",
     verticalDuration: "0:43",
     duration: "0:43",
-    href: "https://github.com/gavicoding/agent-mcp-guard",
+    href: "https://github.com/gavicode/agent-mcp-guard",
     external: true,
     en: {
       tag: "agent-mcp-guard · Python · SARIF",
@@ -1326,7 +1326,7 @@ const DEMO_VIDEOS = [
     verticalPoster: "assets/videos/vertical/win-event-triage.webp",
     verticalDuration: "0:43",
     duration: "0:43",
-    href: "https://github.com/gavicoding/win-event-triage",
+    href: "https://github.com/gavicode/win-event-triage",
     external: true,
     en: {
       tag: "win-event-triage · PowerShell · Python",
@@ -1770,7 +1770,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const btn = document.getElementById("copy-email-hero");
         if (btn) btn.click();
       },
-      github: () => window.open("https://github.com/gavicoding", "_blank", "noopener"),
+      github: () => window.open("https://github.com/gavicode", "_blank", "noopener"),
       linkedin: () => window.open("https://www.linkedin.com/in/gabrielvsouza/", "_blank", "noopener"),
     };
   }
