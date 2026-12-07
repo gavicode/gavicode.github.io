@@ -178,7 +178,7 @@ class TestSeo(unittest.TestCase):
         og_title = tags("meta", property="og:title")[0]["content"]
         desc = tags("meta", name="description")[0]["content"]
         og_desc = tags("meta", property="og:description")[0]["content"]
-        self.assertEqual(title, "Gavicoding | Gabriel Souza")
+        self.assertEqual(title, "GaviCode | Gabriel Souza")
         self.assertIn("IT Automation", og_title)
         self.assertIn("Automação de TI", og_title)
         self.assertIn("IT automation", desc)
