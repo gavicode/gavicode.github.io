@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Política de privacidade | GaviCode</title>
+  <meta name="description" content="Política de privacidade das ferramentas pessoais GaviCode (publicação e gestão de conteúdo nos canais do próprio dono)." />
+  <link rel="canonical" href="https://gavicode.github.io/privacidade/" />
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    :root { color-scheme: dark; --bg:#070a08; --card:#0b100d; --txt:#e3ebe5; --fraco:#93a69a; --verde:#3ddc84; --borda:#1a2620; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--txt); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:760px; margin:0 auto; padding:48px 22px 64px; }
+    a { color:var(--verde); }
+    h1 { font-size:1.8rem; margin:0 0 6px; }
+    h2 { font-size:1.1rem; margin:32px 0 8px; color:var(--verde); }
+    .fraco { color:var(--fraco); font-size:.92rem; }
+    section { background:var(--card); border:1px solid var(--borda); border-radius:12px; padding:6px 22px 18px; margin-top:24px; }
+    ul { padding-left:20px; }
+    footer { margin-top:36px; font-size:.9rem; color:var(--fraco); }
+  </style>
+</head>
+<body>
+<main>
+  <p class="fraco"><a href="/">← GaviCode</a></p>
+  <h1>Política de privacidade</h1>
+  <p class="fraco">Ferramentas pessoais GaviCode · atualizada em 13 de dezembro de 2026</p>
+
+  <section>
+    <h2>1. O que é</h2>
+    <p>As ferramentas GaviCode são de uso pessoal do próprio dono (Gabriel Souza, @gavicode). Elas servem para publicar e gerenciar conteúdo nos canais e perfis dele (por exemplo, YouTube, Instagram, Facebook, Threads e X). Não são oferecidas ao público.</p>
+
+    <h2>2. Que dados são acessados</h2>
+    <p>Somente os dados da conta do próprio dono, dentro das permissões que ele mesmo concede em cada plataforma. No caso do Google/YouTube:</p>
+    <ul>
+      <li>enviar vídeos ao canal (<code>youtube.upload</code>);</li>
+      <li>ler estatísticas dos vídeos e ler/responder comentários do canal (<code>youtube.force-ssl</code>).</li>
+    </ul>
+    <p>Não há coleta de dados de outras pessoas além do que já é público no próprio canal (como o texto de um comentário a ser respondido).</p>
+
+    <h2>3. Para que são usados</h2>
+    <p>Apenas para executar as ações pedidas pelo dono. Os dados <strong>não são vendidos, não são compartilhados com terceiros e não são usados para publicidade</strong>. O uso dos dados recebidos das APIs do Google segue a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de dados do usuário dos serviços de API do Google</a>, incluindo os requisitos de uso limitado.</p>
+
+    <h2>4. Como são guardados</h2>
+    <p>Os tokens de acesso ficam cifrados (AES-256-GCM, com uma chave diferente para cada credencial) num cofre privado do dono, em computadores e servidores controlados por ele. Nenhum token fica em texto aberto.</p>
+
+    <h2>5. Como revogar</h2>
+    <p>O acesso pode ser revogado a qualquer momento em <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> (Google) ou nas configurações de aplicativos conectados de cada plataforma. Ao revogar, os tokens guardados deixam de funcionar e são apagados do cofre.</p>
+
+    <h2>6. Seus direitos (LGPD)</h2>
+    <p>Se você acredita que algum dado seu foi tratado por estas ferramentas, pode pedir informação, correção ou exclusão, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+
+    <h2>7. Contato</h2>
+    <p>Pelo perfil <a href="https://github.com/gavicode">github.com/gavicode</a>.</p>
+  </section>
+
+  <footer>English summary: GaviCode tools are personal tools used only by their owner to manage his own channels. They access only the owner's account data with the scopes he grants, never sell or share it, keep tokens encrypted, and access can be revoked at any time at myaccount.google.com/permissions.</footer>
+</main>
+</body>
+</html>
