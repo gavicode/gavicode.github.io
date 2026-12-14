@@ -20,7 +20,8 @@
     section { background:var(--card); border:1px solid var(--borda); border-radius:12px; padding:6px 22px 18px; margin-top:24px; }
     ul { padding-left:20px; }
     footer { margin-top:36px; font-size:.9rem; color:var(--fraco); }
-    code { display:inline-block; background:#000; border:1px solid var(--borda); border-radius:8px; padding:10px 12px; word-break:break-all; font-size:.95rem; }
+    #codigo { width:100%; color:var(--txt); font-family:ui-monospace,Consolas,monospace; }
+    code, #codigo { display:inline-block; background:#000; border:1px solid var(--borda); border-radius:8px; padding:10px 12px; word-break:break-all; font-size:.95rem; }
     button { background:var(--verde); color:#04120a; border:0; border-radius:8px; padding:9px 16px; font-weight:600; cursor:pointer; }
   </style>
 </head>
@@ -32,8 +33,9 @@
     <div id="ok" hidden>
       <h2>Autorização recebida</h2>
       <p>Copie o código abaixo e cole no <strong>painel local do cofre</strong>. Não cole em chat nenhum. Ele vale por poucos minutos e só funciona uma vez.</p>
-      <p><code id="codigo"></code></p>
+      <p><input id="codigo" readonly spellcheck="false" aria-label="código de autorização"></p>
       <p><button id="copiar" type="button">Copiar código</button> <span id="copiado" class="fraco"></span></p>
+      <p class="fraco">Se o botão não copiar: o código já está selecionado, é só apertar Ctrl+C.</p>
     </div>
     <div id="erro" hidden>
       <h2>A autorização não foi concluída</h2>
@@ -57,11 +59,20 @@
   }
   if (code) {
     document.getElementById("ok").hidden = false;
-    document.getElementById("codigo").textContent = code;
+    var campo = document.getElementById("codigo"), aviso = document.getElementById("copiado");
+    campo.value = code;
+    var selecionar = function () { campo.focus(); campo.select(); };
+    selecionar();
+    campo.onclick = selecionar;
     document.getElementById("copiar").onclick = function () {
-      navigator.clipboard.writeText(code).then(function () {
-        document.getElementById("copiado").textContent = "copiado";
-      });
+      selecionar();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      if (ok) { aviso.textContent = "copiado ✓"; return; }
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(code).then(function () { aviso.textContent = "copiado ✓"; },
+          function () { aviso.textContent = "não copiou: aperte Ctrl+C"; });
+      } else aviso.textContent = "não copiou: aperte Ctrl+C";
     };
   } else if (err) {
     document.getElementById("erro").hidden = false;
