@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Conexão com o TikTok | GaviCode</title>
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="Página de retorno do login do TikTok para as ferramentas pessoais GaviCode." />
+  <link rel="canonical" href="https://gavicode.github.io/tiktok/callback/" />
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    :root { color-scheme: dark; --bg:#070a08; --card:#0b100d; --txt:#e3ebe5; --fraco:#93a69a; --verde:#3ddc84; --borda:#1a2620; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--txt); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:760px; margin:0 auto; padding:48px 22px 64px; }
+    a { color:var(--verde); }
+    h1 { font-size:1.8rem; margin:0 0 6px; }
+    h2 { font-size:1.1rem; margin:32px 0 8px; color:var(--verde); }
+    .fraco { color:var(--fraco); font-size:.92rem; }
+    section { background:var(--card); border:1px solid var(--borda); border-radius:12px; padding:6px 22px 18px; margin-top:24px; }
+    ul { padding-left:20px; }
+    footer { margin-top:36px; font-size:.9rem; color:var(--fraco); }
+    code { display:inline-block; background:#000; border:1px solid var(--borda); border-radius:8px; padding:10px 12px; word-break:break-all; font-size:.95rem; }
+    button { background:var(--verde); color:#04120a; border:0; border-radius:8px; padding:9px 16px; font-weight:600; cursor:pointer; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="fraco"><a href="/">← GaviCode</a></p>
+  <h1>Conexão com o TikTok</h1>
+  <section>
+    <div id="ok" hidden>
+      <h2>Autorização recebida</h2>
+      <p>Copie o código abaixo e cole no <strong>painel local do cofre</strong>. Não cole em chat nenhum. Ele vale por poucos minutos e só funciona uma vez.</p>
+      <p><code id="codigo"></code></p>
+      <p><button id="copiar" type="button">Copiar código</button> <span id="copiado" class="fraco"></span></p>
+    </div>
+    <div id="erro" hidden>
+      <h2>A autorização não foi concluída</h2>
+      <p id="motivo"></p>
+    </div>
+    <div id="vazio">
+      <h2>Página de retorno</h2>
+      <p>Esta é a página para onde o TikTok volta depois que o dono autoriza as ferramentas GaviCode a publicar na conta dele. Nada é enviado desta página: o código aparece só aqui na tela.</p>
+    </div>
+  </section>
+  <footer>TikTok Login Kit redirect page for GaviCode personal tools. The authorization code is shown only on this screen and is never sent anywhere by this page. <a href="/privacidade/">Privacy Policy</a> · <a href="/termos/">Terms of Service</a></footer>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var code = q.get("code"), err = q.get("error");
+  if (code || err) {
+    document.getElementById("vazio").hidden = true;
+    // tira o código da barra de endereço (não fica no histórico)
+    history.replaceState(null, "", location.pathname);
+  }
+  if (code) {
+    document.getElementById("ok").hidden = false;
+    document.getElementById("codigo").textContent = code;
+    document.getElementById("copiar").onclick = function () {
+      navigator.clipboard.writeText(code).then(function () {
+        document.getElementById("copiado").textContent = "copiado";
+      });
+    };
+  } else if (err) {
+    document.getElementById("erro").hidden = false;
+    document.getElementById("motivo").textContent = err + (q.get("error_description") ? ": " + q.get("error_description") : "");
+  }
+})();
+</script>
+</body>
+</html>

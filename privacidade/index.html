@@ -25,11 +25,11 @@
 <main>
   <p class="fraco"><a href="/">← GaviCode</a></p>
   <h1>Política de privacidade</h1>
-  <p class="fraco">Ferramentas pessoais GaviCode · atualizada em 13 de dezembro de 2026</p>
+  <p class="fraco">Ferramentas pessoais GaviCode · atualizada em 14 de dezembro de 2026 · <a href="/termos/">Termos de uso</a></p>
 
   <section>
     <h2>1. O que é</h2>
-    <p>As ferramentas GaviCode são de uso pessoal do próprio dono (Gabriel Souza, @gavicode). Elas servem para publicar e gerenciar conteúdo nos canais e perfis dele (por exemplo, YouTube, Instagram, Facebook, Threads e X). Não são oferecidas ao público.</p>
+    <p>As ferramentas GaviCode são de uso pessoal do próprio dono (Gabriel Souza, @gavicode). Elas servem para publicar e gerenciar conteúdo nos canais e perfis dele (por exemplo, YouTube, TikTok, Instagram, Facebook, Threads, LinkedIn e X). Não são oferecidas ao público.</p>
 
     <h2>2. Que dados são acessados</h2>
     <p>Somente os dados da conta do próprio dono, dentro das permissões que ele mesmo concede em cada plataforma. No caso do Google/YouTube:</p>
@@ -37,16 +37,22 @@
       <li>enviar vídeos ao canal (<code>youtube.upload</code>);</li>
       <li>ler estatísticas dos vídeos e ler/responder comentários do canal (<code>youtube.force-ssl</code>).</li>
     </ul>
+    <p>No caso do TikTok:</p>
+    <ul>
+      <li>identificar a conta conectada: open_id, nome de exibição e foto (<code>user.info.basic</code>);</li>
+      <li>enviar vídeos à conta, como rascunho ou publicação direta, sempre depois da aprovação do dono (<code>video.upload</code>, <code>video.publish</code>).</li>
+    </ul>
+    <p>No caso do LinkedIn: identificar o perfil (<code>openid</code>, <code>profile</code>) e publicar posts no perfil do dono (<code>w_member_social</code>). No caso da Meta (Facebook, Instagram e Threads): publicar e ler comentários das páginas e perfis do próprio dono.</p>
     <p>Não há coleta de dados de outras pessoas além do que já é público no próprio canal (como o texto de um comentário a ser respondido).</p>
 
     <h2>3. Para que são usados</h2>
-    <p>Apenas para executar as ações pedidas pelo dono. Os dados <strong>não são vendidos, não são compartilhados com terceiros e não são usados para publicidade</strong>. O uso dos dados recebidos das APIs do Google segue a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de dados do usuário dos serviços de API do Google</a>, incluindo os requisitos de uso limitado.</p>
+    <p>Apenas para executar as ações pedidas pelo dono. Os dados <strong>não são vendidos, não são compartilhados com terceiros e não são usados para publicidade</strong>. O uso dos dados recebidos do TikTok segue os <a href="https://www.tiktok.com/legal/page/global/terms-of-service-developer/en">Termos para desenvolvedores do TikTok</a>. O uso dos dados recebidos das APIs do Google segue a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de dados do usuário dos serviços de API do Google</a>, incluindo os requisitos de uso limitado.</p>
 
     <h2>4. Como são guardados</h2>
     <p>Os tokens de acesso ficam cifrados (AES-256-GCM, com uma chave diferente para cada credencial) num cofre privado do dono, em computadores e servidores controlados por ele. Nenhum token fica em texto aberto.</p>
 
     <h2>5. Como revogar</h2>
-    <p>O acesso pode ser revogado a qualquer momento em <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> (Google) ou nas configurações de aplicativos conectados de cada plataforma. Ao revogar, os tokens guardados deixam de funcionar e são apagados do cofre.</p>
+    <p>O acesso pode ser revogado a qualquer momento em <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> (Google), no app do TikTok em <em>Configurações e privacidade → Segurança → Apps e serviços com permissão</em>, ou nas configurações de aplicativos conectados de cada plataforma. Ao revogar, os tokens guardados deixam de funcionar e são apagados do cofre.</p>
 
     <h2>6. Seus direitos (LGPD)</h2>
     <p>Se você acredita que algum dado seu foi tratado por estas ferramentas, pode pedir informação, correção ou exclusão, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
@@ -55,7 +61,7 @@
     <p>Pelo perfil <a href="https://github.com/gavicode">github.com/gavicode</a>.</p>
   </section>
 
-  <footer>English summary: GaviCode tools are personal tools used only by their owner to manage his own channels. They access only the owner's account data with the scopes he grants, never sell or share it, keep tokens encrypted, and access can be revoked at any time at myaccount.google.com/permissions.</footer>
+  <footer>English summary: GaviCode tools are personal tools used only by their owner to manage his own channels. They access only the owner's account data with the scopes he grants (including TikTok user.info.basic, video.upload and video.publish, used only to post the owner's own videos after his approval), never sell or share it, keep tokens encrypted, and access can be revoked at any time at myaccount.google.com/permissions or in the TikTok app settings. See also the <a href="/termos/">Terms of Service</a>.</footer>
 </main>
 </body>
 </html>
