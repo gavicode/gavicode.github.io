@@ -23,7 +23,7 @@ jobs:
           node-version: "22"
 
       - name: Check JavaScript syntax
-        run: node --check assets/app.js
+        run: node --check data.js
 
-      - name: Validate HTML, CSS, i18n parity & sanitization
+      - name: Validate pages, files, translations & sanitization
         run: python -m unittest discover -s tests -v
