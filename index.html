@@ -1,807 +1,189 @@
 <!DOCTYPE html>
-<html lang="pt-BR" translate="no">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="google" content="notranslate">
+<title>Gabriel Souza: automação de TI, dados e LGPD</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gabriel Souza · GaviCode</title>
-<meta name="description" content="Gabriel Souza (@GaviCode): automação de TI, infraestrutura, dados e segurança, com a LGPD no centro.">
-  <meta name="keywords" content="IT automation, DevOps, Python developer, SQL Server, PowerShell, Windows Server, Active Directory, Data Protection Officer, LGPD, GDPR, Product Owner, automação de TI, analista de infraestrutura, analista de sistemas, desenvolvedor Python, encarregado de dados, DPO, suporte N2, NF-e" />
-  <meta name="author" content="Gabriel Souza" />
-  <meta name="theme-color" content="#070a08" />
-  <link rel="canonical" href="https://gavicode.github.io/" />
-  <meta property="og:title" content="GaviCode | Gabriel Souza · IT Automation, DevOps &amp; DPO (LGPD) · Automação de TI" />
-  <meta property="og:description" content="I automate the IT work nobody should do by hand and keep the data safe: Python, TypeScript, SQL Server, Windows Server, Active Directory and LGPD/GDPR. Automação de TI, DevOps, infraestrutura e proteção de dados, com projetos e vídeos." />
-  <meta property="og:type" content="profile" />
-  <meta property="og:url" content="https://gavicode.github.io/" />
-  <meta property="og:site_name" content="GaviCode" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:locale:alternate" content="pt_BR" />
-  <meta property="profile:first_name" content="Gabriel" />
-  <meta property="profile:last_name" content="Souza" />
-  <meta property="profile:username" content="gavicode" />
-  <meta property="og:image" content="https://gavicode.github.io/assets/images/og-portfolio.png" />
-  <meta property="og:image:width" content="1280" />
-  <meta property="og:image:height" content="640" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="GaviCode (Gabriel Souza), IT automation, DevOps and DPO portfolio" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="GaviCode | Gabriel Souza · IT Automation, DevOps &amp; DPO (LGPD) · Automação de TI" />
-  <meta name="twitter:description" content="IT automation, DevOps and data protection (LGPD/GDPR). Automação de TI, infraestrutura e proteção de dados: projects, live demos and real cases." />
-  <meta name="twitter:image" content="https://gavicode.github.io/assets/images/og-portfolio.png" />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Gabriel Souza",
-    "alternateName": "gavicode",
-    "url": "https://gavicode.github.io/",
-    "image": "https://gavicode.github.io/assets/images/og-portfolio.png",
-    "email": "mailto:gavicoding@gmail.com",
-    "jobTitle": ["IT Automation & DevOps", "Data Protection Officer (DPO)", "Product Owner"],
-    "description": "IT automation, DevOps and data protection (LGPD/GDPR). Automação de TI, infraestrutura, SQL Server e proteção de dados.",
-    "address": { "@type": "PostalAddress", "addressCountry": "BR" },
-    "knowsLanguage": ["pt-BR", "en"],
-    "alumniOf": [
-      { "@type": "CollegeOrUniversity", "name": "UTFPR" },
-      { "@type": "CollegeOrUniversity", "name": "Estácio" }
-    ],
-    "memberOf": { "@type": "Organization", "name": "APDADOS" },
-    "knowsAbout": [
-      "IT automation", "Automação de TI", "DevOps", "CI/CD", "GitHub Actions",
-      "Python", "TypeScript", "JavaScript", "C#", ".NET", "PowerShell", "Bash",
-      "Microsoft SQL Server", "T-SQL", "PostgreSQL", "MySQL",
-      "Windows Server", "Active Directory", "Linux", "Docker", "Nginx",
-      "Infraestrutura de TI", "Suporte técnico N2", "ITSM",
-      "LGPD", "GDPR", "Data Protection Officer", "Encarregado de dados", "Proteção de dados",
-      "OWASP Top 10", "Information security", "Segurança da informação",
-      "NF-e", "Nota fiscal eletrônica", "OData", "Product Owner", "Implantação de sistemas"
-    ],
-    "sameAs": [
-      "https://github.com/gavicode",
-      "https://www.linkedin.com/in/gabrielvsouza/"
-    ]
-  }
-  </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#070a08; --bg2:#0b100d; --card:#0e1511; --line:#1d2b22; --line2:#2c4234;
-  --tx:#d8e6dc; --mut:#93a99a; --dim:#5d7364;
-  --ind:#4ade80; --ind2:#86efac; --cy:#67e8f9; --pk:#fbbf24; --gr:#4ade80; --am:#fbbf24; --rose:#fb7185;
-  --grad:linear-gradient(90deg,#4ade80,#67e8f9);
-  --mono:"JetBrains Mono",ui-monospace,"Cascadia Code",SFMono-Regular,Menlo,Consolas,monospace;
-  --disp:var(--mono);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--tx);font:15px/1.65 var(--mono);overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(1200px 600px at 80% -10%,rgba(74,222,128,.18),transparent 60%),
-             radial-gradient(900px 500px at -10% 110%,rgba(103,232,249,.10),transparent 60%),
-             radial-gradient(circle at 1px 1px,rgba(74,222,128,.07) 1px,transparent 0) 0 0/28px 28px}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 4px);opacity:.25}
-a{color:inherit;text-decoration:none}
-.win{border-radius:14px;border:1px solid var(--line2);background:rgba(11,16,13,.75);overflow:hidden;box-shadow:0 30px 80px -40px rgba(74,222,128,.35)}
-.win>.bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#0e1511;border-bottom:1px solid var(--line)}
-.win>.bar i{width:11px;height:11px;border-radius:50%}.win>.bar span{margin:0 auto;font-size:13px;color:var(--mut)}
-.win>.body{padding:26px 28px 30px}
-img{display:block;max-width:100%}
-.wrap{width:min(1200px,92vw);margin:0 auto;position:relative;z-index:1}
-section{padding:110px 0 40px;position:relative;z-index:1}
-.mono{font-family:var(--mono)}
-.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-/* ---------- nav ---------- */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,10,8,.62);border-bottom:1px solid rgba(44,66,52,.6)}
-nav .wrap{display:flex;align-items:center;gap:22px;height:66px}
-.brand{display:flex;align-items:center;gap:10px;font:700 18px var(--disp);letter-spacing:.06em}
-.brand img{width:34px;height:34px;border-radius:50%;border:2px solid var(--ind)}
-.brand b{color:var(--gr)}
-.links{display:flex;gap:4px;margin-left:auto;font:14px var(--mono)}
-.links a{padding:7px 10px;border-radius:9px;color:var(--mut);transition:.2s}
-.links a:hover,.links a.on{color:var(--tx);background:rgba(74,222,128,.12)}
-.lang{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--card);padding:0;cursor:pointer;font:700 12px var(--mono);letter-spacing:.06em}
-.lang span{padding:8px 10px;color:var(--mut);transition:background .25s,color .25s}
-.lang span.on{background:var(--gr);color:#04140a;box-shadow:0 0 14px rgba(74,222,128,.45)}
-.lang:hover span:not(.on){color:var(--tx)}
-.kbtn{font:600 13px var(--mono);border:1px solid var(--line2);background:var(--card);color:var(--tx);padding:7px 11px;border-radius:10px;cursor:pointer}
-.kbtn:hover{border-color:var(--ind)}
-.prog{position:fixed;top:0;left:0;height:2px;background:var(--grad);z-index:60;width:0}
-
-/* ---------- hero ---------- */
-#top{min-height:100vh;display:flex;align-items:center;padding-top:90px}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:9px;font:13px var(--mono);color:#d1fae5;padding:7px 15px;border-radius:99px;border:1px solid rgba(52,211,153,.55);background:rgba(52,211,153,.08)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 12px var(--gr);animation:pulse 1.8s infinite}
-@keyframes pulse{50%{opacity:.3}}
-.eyebrow{font:13px var(--mono);letter-spacing:.28em;color:var(--gr);margin:26px 0 8px;text-transform:uppercase}
-h1{font:800 clamp(48px,7.4vw,96px)/.98 var(--disp);letter-spacing:-.04em}
-.prompt{font:16px var(--mono);color:var(--gr);margin:26px 0 12px}.prompt i{color:var(--mut);font-style:normal}.prompt b{color:var(--tx);font-weight:400}
-.prompt::after{content:"▋";margin-left:4px;color:var(--gr);animation:pulse 1s steps(1) infinite}
-h1 .l2{display:block;background:linear-gradient(90deg,#e6f3ea,var(--gr) 40%,var(--cy) 70%,var(--gr));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 8s linear infinite}
-@keyframes shift{to{background-position:200% 0}}
-.role{font:17px var(--mono);color:var(--ind2);margin:16px 0 6px}
-.type{font:16px var(--mono);color:var(--cy);min-height:26px}
-.type::after{content:"▋";animation:pulse 1s steps(1) infinite;margin-left:2px}
-.chips{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 28px;max-width:600px}
-.chip{display:inline-flex;align-items:center;gap:8px;font:13px var(--mono);padding:6px 12px;border-radius:6px;background:#0e1511;border:1px solid var(--line2);animation:lit 7.2s infinite;animation-delay:calc(var(--i)*.8s)}
-.chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-@keyframes lit{0%,16%,100%{border-color:var(--line2);box-shadow:none}5%,11%{border-color:var(--c);box-shadow:0 0 18px -4px var(--c);background:color-mix(in srgb,var(--c) 12%,#0e1511)}}
-.ctas{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:9px;font:600 15px var(--mono);padding:13px 22px;border-radius:8px;border:1px solid var(--line2);background:var(--card);transition:.25s;cursor:pointer;color:var(--tx)}
-.btn:hover{transform:translateY(-2px);border-color:var(--ind)}
-.btn.pri{background:var(--gr);color:#04130a;border:0;box-shadow:0 10px 30px -10px rgba(74,222,128,.7)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
-.st{padding:16px 18px;border-radius:18px;background:rgba(14,21,17,.6);border:1px solid var(--line)}
-.st b{display:block;font:700 30px var(--disp);color:var(--gr)}
-.st span{font-size:13px;color:var(--mut)}
-
-.orb{position:relative;aspect-ratio:1;width:100%;max-width:520px;justify-self:center}
-#globe{position:absolute;inset:-12%;width:124%;height:124%;cursor:grab}
-#globe:active{cursor:grabbing}
-.ava{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
-.ava img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:5px solid #132019;box-shadow:0 0 60px -6px rgba(74,222,128,.75)}
-.ring{position:absolute;inset:-13%;border-radius:50%;border:2px dashed rgba(74,222,128,.4);animation:spin 50s linear infinite}
-.ring.b{inset:-6%;border:3px solid transparent;border-top-color:var(--cy);border-right-color:var(--ind);border-bottom-color:transparent;border-left-color:var(--pk);animation-duration:7s;animation-direction:reverse}
-@keyframes spin{to{transform:rotate(360deg)}}
-.tag{position:absolute;left:50%;bottom:-16%;transform:translateX(-50%);white-space:nowrap;font:700 16px var(--disp);padding:9px 20px;border-radius:99px;background:#0e1511;border:1px solid var(--ind);display:flex;gap:8px;align-items:center}
-.tag .dot{background:var(--pk);box-shadow:0 0 12px var(--pk)}
-.hint{position:absolute;bottom:-28%;left:0;right:0;text-align:center;font:12px var(--mono);color:var(--dim)}
-
-/* ---------- cabeçalho de seção ---------- */
-.sh{margin-bottom:34px}
-.sh .p{font:14px var(--mono);color:var(--dim)}
-.sh .p b{color:var(--gr);font-weight:600}
-.sh h2{font:700 clamp(30px,4vw,48px)/1.1 var(--disp);letter-spacing:-.03em;margin-top:10px}
-.sh h2::before{content:"## ";color:var(--gr)}
-.sh p.lead{color:var(--mut);max-width:640px;margin-top:12px;font-size:17px}
-
-/* ---------- siga ---------- */
-.follow{border-radius:28px;padding:44px 30px 38px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#0b100d,#0e1511);border:1px solid var(--line)}
-.follow::before{content:"";position:absolute;pointer-events:none;inset:-2px;border-radius:30px;padding:2px;background:conic-gradient(from var(--a),transparent 70%,var(--cy),var(--ind),var(--pk),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 6s linear infinite}
-@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes rot{to{--a:360deg}}
-.follow h3{font:700 clamp(36px,5vw,62px) var(--disp);background:linear-gradient(90deg,#FF0000,#FE2C55,#25F4EE,#D62976,#FA7E1E,#0866FF,#FF6719,#FF0000);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 9s linear infinite;display:inline-flex;align-items:center;gap:14px}
-.follow .cur{display:inline-block;width:.48em;height:.86em;background:var(--gr);box-shadow:0 0 18px rgba(74,222,128,.55);border-radius:2px;animation:curb 1.05s steps(1) infinite}
-@keyframes curb{50%{opacity:0}}
-.follow .cmd{font-size:13px;color:var(--gr);opacity:.8;margin-bottom:8px;letter-spacing:.02em}
-@keyframes beat{30%{transform:scale(1.25)}60%{transform:scale(.95)}}
-.follow p{color:var(--mut);margin:6px 0 26px}
-.icons{position:relative;z-index:3;display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
-.icons a{transition:transform .25s;display:block}
-.icons a:hover{transform:translateY(-8px) scale(1.08)}
-.icons img{width:84px}
-.bub{position:absolute;pointer-events:none;bottom:-20px;width:8px;height:8px;border-radius:50%;opacity:.8;animation:up linear infinite}
-@keyframes up{to{transform:translateY(-420px);opacity:0}}
-
-/* ---------- terminal ---------- */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
-.about p{color:var(--mut);font-size:17px;margin-bottom:14px}
-.about p b{color:var(--tx)}
-.term{border-radius:18px;background:#050806;border:1px solid var(--line2);overflow:hidden;box-shadow:0 30px 80px -30px rgba(74,222,128,.45)}
-.term .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#0e1511;border-bottom:1px solid var(--line)}
-.term .bar i{width:11px;height:11px;border-radius:50%}
-.term .bar span{margin-left:auto;margin-right:auto;font:13px var(--mono);color:var(--mut)}
-.term .out{height:300px;overflow:auto;padding:14px 16px;font:14px/1.65 var(--mono);color:#d4d4e4}
-.term .out .c{color:var(--gr)} .term .out .k{color:var(--cy)} .term .out .m{color:var(--dim)}
-.term .row{display:flex;gap:8px;align-items:center;padding:10px 16px;border-top:1px solid var(--line);font:14px var(--mono)}
-.term input{flex:1;background:transparent;border:0;outline:0;color:var(--tx);font:inherit}
-.qk{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 14px}
-.qk button{font:12px var(--mono);padding:5px 10px;border-radius:8px;border:1px solid var(--line2);background:#0e1511;color:var(--tx);cursor:pointer}
-.qk button:hover{border-color:var(--cy)}
-
-/* ---------- projetos ---------- */
-.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px}
-.filters button{font:13px var(--mono);padding:8px 14px;border-radius:6px;border:1px solid var(--line2);background:var(--card);color:var(--mut);cursor:pointer;display:flex;gap:8px;align-items:center;transition:.2s}
-.filters button i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.filters button.on,.filters button:hover{color:var(--tx);border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--card))}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{position:relative;border-radius:12px;background:var(--card);border:1px solid var(--line);overflow:hidden;cursor:pointer;transition:transform .35s,border-color .35s,box-shadow .35s;transform-style:preserve-3d}
-.card:hover{border-color:var(--c);box-shadow:0 24px 60px -24px var(--c)}
-.card .media{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#0f1f16,#070a08);overflow:hidden}
-.card .media img,.card .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s,transform .6s}
-.card:hover .media img{transform:scale(1.06)}
-.card .media video{opacity:0}
-.card.playing .media video{opacity:1}
-.card .media .ph{position:absolute;inset:0;display:grid;place-items:center;font:700 40px var(--disp);color:var(--c)}
-.card .dom{position:absolute;top:12px;left:12px;font:600 12px var(--mono);padding:5px 11px;border-radius:99px;background:rgba(7,10,8,.75);border:1px solid var(--c);display:flex;gap:7px;align-items:center;backdrop-filter:blur(6px)}
-.card .dom i{width:7px;height:7px;border-radius:50%;background:var(--c)}
-.card .body{padding:18px 20px 20px}
-.card h3{font:700 19px var(--disp);display:flex;justify-content:space-between;align-items:baseline}
-.card h3 small{font:12px var(--mono);color:var(--dim)}
-.card .met{font:700 19px var(--disp);color:var(--c);margin:8px 0 2px}
-.card .met span{display:block;font:13px var(--mono);color:var(--mut)}
-.card p{color:var(--mut);font-size:14.5px;margin-top:10px}
-.card .tech{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.card .tech span{font:12px var(--mono);padding:3px 9px;border-radius:7px;background:#101a14;border:1px solid var(--line)}
-.card::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.07),transparent 45%);pointer-events:none;opacity:0;transition:.3s}
-.card:hover::after{opacity:1}
-
-/* ---------- modal ---------- */
-.modal{position:fixed;inset:0;z-index:80;background:rgba(2,4,3,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
-.modal.on{display:flex}
-.mbox{width:min(980px,100%);max-height:92vh;overflow:auto;border-radius:24px;background:#0b100d;border:1px solid var(--c);box-shadow:0 0 90px -30px var(--c);animation:pop .35s cubic-bezier(.2,.8,.2,1)}
-@keyframes pop{from{transform:scale(.94) translateY(16px);opacity:0}}
-.mbox .media{aspect-ratio:16/8;background:#070a08;position:relative}
-.mbox .media video,.mbox .media img{width:100%;height:100%;object-fit:cover}
-.mbox .in{padding:26px 30px 30px}
-.mbox h3{font:700 34px var(--disp)}
-.mbox .what{color:var(--mut);font-size:17px;margin:6px 0 20px}
-.psr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.psr div{padding:16px;border-radius:16px;background:#0e1511;border:1px solid var(--line)}
-.psr b{display:block;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
-.psr div:nth-child(1) b{color:#f87171}.psr div:nth-child(2) b{color:var(--cy)}.psr div:nth-child(3) b{color:var(--gr)}
-.mx{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:rgba(7,10,8,.8);color:#fff;font-size:20px;cursor:pointer;z-index:2}
-.mfoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
-
-/* ---------- svgs e stats ---------- */
-.frame{border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -40px rgba(74,222,128,.5)}
-.frame img{width:100%}
-.duo{display:grid;gap:18px}
-
-/* ---------- contato ---------- */
-.contact{border-radius:28px;padding:54px 34px;text-align:center;background:radial-gradient(600px 300px at 50% 0,rgba(74,222,128,.25),transparent),#0b100d;border:1px solid var(--line)}
-.contact h2{font:700 clamp(38px,5vw,64px)/1.05 var(--disp)}
-.contact p{color:var(--mut);margin:14px auto 28px;max-width:560px;font-size:17px}
-footer{padding:40px 0 60px;text-align:center;font:13px var(--mono);color:var(--dim);position:relative;z-index:1}
-
-
-/* ---------- paleta Ctrl+K ---------- */
-.pal{position:fixed;inset:0;z-index:90;background:rgba(2,4,3,.6);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding-top:14vh}
-.pal.on{display:flex}
-.pbox{width:min(620px,92vw);border-radius:18px;background:#0b100d;border:1px solid var(--line2);overflow:hidden;box-shadow:0 40px 100px -30px #000;animation:pop .25s}
-.pbox input{width:100%;padding:18px 20px;background:transparent;border:0;border-bottom:1px solid var(--line);outline:0;color:var(--tx);font:16px var(--mono)}
-.pbox ul{list-style:none;max-height:340px;overflow:auto;padding:8px}
-.pbox li{padding:10px 12px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
-.pbox li small{color:var(--dim);font:12px var(--mono)}
-.pbox li.sel{background:rgba(74,222,128,.15)}
-
-/* ---------- revelar ---------- */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
-
-
-/* ---------- carregamento (boot) ---------- */
-body.booting{overflow:hidden}
-.glyph{width:1em;height:1em;display:inline-block;vertical-align:-.14em}
-.glyph .core{fill:var(--gr)} .glyph .ring{stroke:#86efac;fill:none} .glyph .dot{fill:#86efac}
-#boot{position:fixed;inset:0;z-index:120;background:radial-gradient(circle at 50% 44%,#0a160e,#030503 72%);display:flex;align-items:center;justify-content:center;padding:24px}
-#boot.gone{opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
-#boot .bwin{width:min(560px,94vw);border:1px solid var(--line2);border-radius:14px;background:rgba(7,10,8,.92);overflow:hidden;box-shadow:0 0 120px -30px rgba(74,222,128,.55);opacity:0;transform:translateY(14px) scale(.98);animation:bootin .8s .05s cubic-bezier(.2,.7,.2,1) forwards}
-#boot .bwin .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#0e1511;border-bottom:1px solid var(--line)}
-#boot .bwin .bar i{width:11px;height:11px;border-radius:50%}
-#boot .bwin .bar span{margin:0 auto;font:13px var(--mono);color:var(--mut)}
-#boot .bin{padding:30px 30px 24px;display:flex;flex-direction:column;align-items:center;gap:16px}
-#boot .mark{display:flex;align-items:center;gap:16px}
-#boot .mark .glyph{width:58px;height:58px;filter:drop-shadow(0 0 20px rgba(74,222,128,.6));animation:spin 6s linear infinite}
-#boot .wm{font:800 clamp(34px,8vw,58px)/1 var(--mono);letter-spacing:.06em;color:var(--tx);min-width:8ch}
-#boot .wm em{font-style:normal;color:var(--gr);text-shadow:0 0 30px rgba(74,222,128,.6)}
-#boot .tagl{font:12px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--mut);text-align:center}
-#boot .barw{width:100%;height:3px;background:rgba(74,222,128,.12);border-radius:2px;overflow:hidden}
-#boot .barw i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,var(--gr),var(--cy));box-shadow:0 0 12px var(--gr);animation:load 2.5s .3s cubic-bezier(.6,.02,.1,1) forwards}
-#boot .log{width:100%;height:118px;overflow:hidden;font:13px/1.6 var(--mono);color:var(--mut)}
-#boot .log b{color:var(--gr);font-weight:600} #boot .log u{text-decoration:none;color:var(--tx)}
-#boot .skip{position:fixed;right:18px;bottom:18px;font:12px var(--mono);letter-spacing:.1em;border:1px solid var(--line2);background:#0e1511;color:var(--mut);padding:8px 13px;border-radius:8px;cursor:pointer}
-#boot .skip:hover{color:var(--tx);border-color:var(--gr)}
-@keyframes bootin{to{opacity:1;transform:none}}
-@keyframes load{to{width:100%}}
-/* entrada da abertura depois do boot */
-.hi{opacity:0}
-body.ready .hi{animation:up .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0)*1s)}
-@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-/* letras */
-h1 span{display:inline-block;white-space:pre}
-h1 .l2{filter:drop-shadow(0 0 28px rgba(74,222,128,.35))}
-.brandline{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:16px}
-.brandline .bw{font:800 26px/1 var(--mono);letter-spacing:.1em;display:flex;align-items:center;gap:10px}
-.brandline .bw em{font-style:normal;color:var(--gr);text-shadow:0 0 22px rgba(74,222,128,.55)}
-.brandline .bw .glyph{font-size:1.15em;filter:drop-shadow(0 0 10px rgba(74,222,128,.55));animation:spin 12s linear infinite}
-.brandline .bt{font:11px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--mut);padding-left:14px;border-left:1px solid var(--line2)}
-.glitch{position:relative}
-.glitch::before,.glitch::after{content:attr(data-t);position:absolute;inset:0;background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0}
-.glitch.on::before{animation:gl1 .45s steps(2) 1;opacity:1;text-shadow:-3px 0 #67e8f9;color:transparent}
-.glitch.on::after{animation:gl2 .45s steps(2) 1;opacity:1;text-shadow:3px 0 #fb7185;color:transparent}
-@keyframes gl1{0%{clip-path:inset(10% 0 60% 0);transform:translate(-4px)}50%{clip-path:inset(55% 0 20% 0);transform:translate(3px)}100%{clip-path:inset(30% 0 40% 0);transform:none}}
-@keyframes gl2{0%{clip-path:inset(65% 0 5% 0);transform:translate(4px)}50%{clip-path:inset(15% 0 60% 0);transform:translate(-3px)}100%{clip-path:inset(45% 0 30% 0);transform:none}}
-
-/* ---------- companheiro: avatar em pixel no canto, digitando ---------- */
-.sprite{display:block;background:url("assets/avatar-sprite.png") no-repeat 0 0/600% 100%;image-rendering:pixelated;image-rendering:crisp-edges}
-.sprite-buddy{width:112px;height:112px;margin:0 auto}
-[data-buddy="smile"] .sprite{background-position:40% 0}
-[data-buddy="glint"] .sprite{background-position:100% 0}
-[data-buddy="typing"] .sprite{animation:buddyType .46s steps(1) infinite}
-.buddy-blink .sprite{background-position:20% 0}
-@keyframes buddyType{0%{background-position:60% 0}50%{background-position:80% 0}}
-.buddy{position:fixed;right:14px;bottom:18px;z-index:70;width:132px;display:flex;flex-direction:column;gap:8px;pointer-events:none;opacity:0;transform:translateY(20px);transition:opacity .6s .9s,transform .6s .9s}
-body.ready .buddy{opacity:1;transform:none}
-.buddy-frame,.buddy-bubble{pointer-events:auto;cursor:pointer}
-.buddy-frame{background:#0a0e0b;border:1px solid var(--line2);border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 30px -12px rgba(74,222,128,.5);overflow:hidden;transition:transform .2s,border-color .2s}
-.buddy-frame:hover{transform:translateY(-3px);border-color:var(--gr)}
-.buddy-bar{display:flex;align-items:center;gap:4px;padding:5px 7px;border-bottom:1px solid var(--line)}
-.buddy-bar span{width:6px;height:6px;border-radius:50%}
-.buddy-bar span:nth-child(1){background:#fb7185}.buddy-bar span:nth-child(2){background:#fbbf24}.buddy-bar span:nth-child(3){background:#4ade80}
-.buddy-bar em{margin-left:auto;font:normal 10px var(--mono);color:var(--mut)}
-.buddy-status{padding:4px 7px 6px;font:11px var(--mono);color:var(--gr);border-top:1px solid var(--line);text-align:center}
-.buddy-bubble{position:relative;background:var(--card);border:1px solid var(--gr);border-radius:8px;padding:7px 8px;font:11.5px/1.35 var(--mono);color:var(--tx);overflow-wrap:anywhere}
-.buddy-bubble::after{content:"";position:absolute;bottom:-6px;right:22px;width:10px;height:10px;background:var(--card);border-right:1px solid var(--gr);border-bottom:1px solid var(--gr);transform:rotate(45deg)}
-.buddy-ps1{color:var(--gr);font-weight:700}
-.buddy-caret{display:inline-block;width:.55em;height:.95em;margin-left:2px;vertical-align:text-bottom;background:var(--gr);animation:pulse 1s steps(1) infinite}
-.buddy.is-new .buddy-bubble{animation:bubblePop .35s ease-out}
-@keyframes bubblePop{from{transform:translateY(6px);opacity:.2}to{transform:none;opacity:1}}
-body.modal-open .buddy{display:none}
-@media (max-width:1399px){.buddy{width:108px;right:10px;bottom:14px}.sprite-buddy{width:88px;height:88px}.buddy-bubble{font-size:10.5px}}
-@media (max-width:720px){.buddy{width:84px}.sprite-buddy{width:64px;height:64px}.buddy-bubble,.buddy-bar em{display:none}}
-
-@media (max-width:960px){
-  .hero,.about{grid-template-columns:1fr}
-  .orb{max-width:380px;margin:50px auto 90px}
-  .grid{grid-template-columns:1fr 1fr}
-  .stats{grid-template-columns:1fr 1fr}
-  .links{display:none}
-  .lang{margin-left:auto}
-  .psr{grid-template-columns:1fr}
-}
-@media (max-width:620px){.grid{grid-template-columns:1fr}.icons img{width:64px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hi{opacity:1}#boot{display:none}}
-</style>
+<meta name="description" content="Portfólio de Gabriel Souza (@GaviCode): administrador de TI e DPO. Automação em Python, TypeScript e SQL Server, infraestrutura Windows e Linux, segurança e LGPD.">
+<meta name="author" content="Gabriel Souza">
+<meta name="theme-color" content="#ffd60a">
+<link rel="canonical" href="https://gavicode.github.io/">
+<link rel="alternate" hreflang="pt-BR" href="https://gavicode.github.io/">
+<link rel="alternate" hreflang="en" href="https://gavicode.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://gavicode.github.io/en/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Gabriel Souza: automação de TI, dados e LGPD">
+<meta property="og:description" content="Portfólio de Gabriel Souza (@GaviCode): administrador de TI e DPO. Automação em Python, TypeScript e SQL Server, infraestrutura Windows e Linux, segurança e LGPD.">
+<meta property="og:url" content="https://gavicode.github.io/">
+<meta property="og:site_name" content="Gabriel Souza">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://gavicode.github.io/assets/novo/capa-pt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Foto de Gabriel Souza, de óculos, barba, paletó preto e braços cruzados">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/novo/icone.svg">
+<link rel="icon" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/novo/letra.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/novo/site.css">
+<script src="assets/novo/porta.js"></script>
+<script src="assets/novo/retrato.js" defer></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Gabriel Souza", "alternateName": "GaviCode", "url": "https://gavicode.github.io/", "image": "https://gavicode.github.io/assets/novo/gabriel.webp", "jobTitle": "Administrador de TI, DPO (LGPD) e Product Owner", "email": "mailto:gavicoding@gmail.com", "address": {"@type": "PostalAddress", "addressCountry": "BR"}, "knowsLanguage": ["pt-BR", "en"], "alumniOf": [{"@type": "CollegeOrUniversity", "name": "UTFPR"}, {"@type": "CollegeOrUniversity", "name": "Estácio"}], "memberOf": {"@type": "Organization", "name": "APDADOS"}, "knowsAbout": ["Python", "TypeScript", "JavaScript", "T-SQL", "PowerShell", "C#", "Bash", "Next.js", "React", "Node.js", "FastAPI", "HTML", "CSS", "SQL Server", "PostgreSQL", "MySQL", "SQLite", "Windows Server", "Active Directory", "Linux", "Docker", "Nginx", "GitHub Actions", "LGPD", "GDPR", "OWASP Top 10", "MITRE ATT&CK"], "sameAs": ["https://github.com/gavicode", "https://www.linkedin.com/in/gabrielvsouza/", "https://www.youtube.com/@gavicode", "https://gavicode.substack.com", "https://www.instagram.com/gavicode/", "https://x.com/gavicode", "https://www.threads.com/@gavicode", "https://www.tiktok.com/@gavicode", "https://www.facebook.com/gavicode"]}</script>
 </head>
-<body class="booting">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="gv-glyph" viewBox="0 0 64 64"><g fill="none" stroke-linecap="round">
-    <polygon points="32,5 56,19 56,45 32,59 8,45 8,19" stroke="#86efac" stroke-width="2.4" opacity=".9"/>
-    <polygon points="32,16 46,24 46,40 32,48 18,40 18,24" stroke="#86efac" stroke-width="1.6" opacity=".5"/>
-    <path d="M32 48 L32 59 M18 24 L8 19 M46 24 L56 19 M18 40 L8 45 M46 40 L56 45 M32 16 L32 5" stroke="#86efac" stroke-width="1.6" opacity=".55"/>
-    <circle cx="32" cy="32" r="6.5" fill="#4ade80"/>
-    <circle cx="32" cy="5" r="2.4" fill="#86efac"/><circle cx="56" cy="19" r="2.4" fill="#86efac"/><circle cx="56" cy="45" r="2.4" fill="#86efac"/>
-    <circle cx="32" cy="59" r="2.4" fill="#86efac"/><circle cx="8" cy="45" r="2.4" fill="#86efac"/><circle cx="8" cy="19" r="2.4" fill="#86efac"/>
-  </g></symbol></defs></svg>
-<div id="boot" aria-hidden="true">
-  <div class="bwin">
-    <div class="bar"><i style="background:#fb7185"></i><i style="background:#fbbf24"></i><i style="background:#4ade80"></i><span>gabriel@gavicode: ~/boot</span></div>
-    <div class="bin">
-      <div class="mark"><svg class="glyph"><use href="#gv-glyph"/></svg><span class="wm"><span id="bw1">GAVI</span><em id="bw2">CODE</em></span></div>
-      <div class="tagl" data-i="tagl">automação · infraestrutura · dados · segurança</div>
-      <div class="barw"><i></i></div>
-      <div class="log" id="bootlog"></div>
-    </div>
-  </div>
-  <button class="skip" id="skip" data-i="skip">pular ▸</button>
+<body class="p-inicio" data-l="pt" data-irmao="en/index.html">
+<div class="porta" role="dialog" aria-modal="true" aria-labelledby="porta-t">
+<p id="porta-t">Em que idioma você quer ver? <span lang="en">Which language do you want?</span></p>
+<a class="p-pt" href="#top" data-idioma="pt" data-fica><small>Brasil</small><b>Português</b></a>
+<a class="p-en" href="en/index.html" hreflang="en" lang="en" data-idioma="en"><small>International</small><b>English</b></a>
+<div class="porta-foto" data-retrato="porta"><img src="assets/novo/gabriel-560.webp" srcset="assets/novo/gabriel-560.webp 560w, assets/novo/gabriel.webp 867w" sizes="(max-width:900px) 70vw, 60vh" width="867" height="1136" alt=""></div>
 </div>
-<div class="prog" id="prog"></div>
-
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top"><svg class="glyph" style="font-size:24px"><use href="#gv-glyph"/></svg>GAVI<b>CODE</b></a>
-    <div class="links">
-      <a href="#sobre" data-i="n_sobre">./sobre</a><a href="#projetos" data-i="n_proj">./projetos</a><a href="#producao" data-i="n_prod">./produção</a>
-      <a href="#stack">./stack</a><a href="#atividade" data-i="n_ativ">./atividade</a><a href="#contato" data-i="n_cont">./contato</a>
-    </div>
-    <button class="lang" id="lang" type="button" title="Mudar idioma · Switch language"><span data-l="pt">PT</span><span data-l="en">EN</span></button>
-    <button class="kbtn" id="kbtn" data-it="kbtn" title="Abrir a paleta de comandos">Ctrl K</button>
-  </div>
-</nav>
-
-<!-- ================= ABERTURA ================= -->
-<section id="top">
-  <div class="wrap hero">
-    <div class="win"><div class="bar"><i style="background:#fb7185"></i><i style="background:#fbbf24"></i><i style="background:#4ade80"></i><span>bash: ~/gabriel-souza</span></div><div class="body">
-      <span class="pill hi" style="--d:0"><span class="dot"></span><span data-i="pill">aberto a projetos remotos</span></span>
-      <div class="prompt hi" style="--d:.1">gabriel@gavicode<i>:~$</i> <b>whoami</b></div>
-      <h1 aria-label="Gabriel Souza"><span id="n1">Gabriel</span><br><span class="l2 glitch" id="n2" data-t="Souza">Souza</span></h1>
-      <div class="brandline hi" style="--d:.2"><span class="bw"><svg class="glyph"><use href="#gv-glyph"/></svg><span id="b1">GAVI</span><em id="b2">CODE</em></span><span class="bt">digital engineering &amp; intelligent solutions</span></div>
-      <div class="role hi" style="--d:.3" data-i="role">Automação de TI · DevOps · Segurança e Privacidade (DPO)</div>
-      <div class="type mono hi" style="--d:.35" id="type"></div>
-      <div class="chips hi" style="--d:.45" id="chips"></div>
-      <div class="ctas hi" style="--d:.55">
-        <a class="btn pri" href="#projetos" data-i="cta">▸ Ver projetos</a>
-        <a class="btn" href="#sobre">$ whoami</a>
-        <a class="btn" href="https://www.linkedin.com/in/gabrielvsouza/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      </div>
-      <div class="stats hi" style="--d:.65">
-        <div class="st"><b data-n="15" data-s="+">0</b><span data-i="s1">ferramentas abertas</span></div>
-        <div class="st"><b data-n="400" data-p="~">0</b><span data-i="s2">máquinas monitoradas</span></div>
-        <div class="st"><b data-n="80" data-p="~">0</b><span data-i="s3">unidades em produção</span></div>
-        <div class="st"><b data-n="68" data-s="×">0</b><span data-i="s4">SQL mais rápido</span></div>
-      </div>
-    </div></div>
-    <div class="orb hi" style="--d:.15">
-      <canvas id="globe" data-it="globe" aria-label="Rede neural com os projetos"></canvas>
-      <div class="ava"><div class="ring"></div><div class="ring b"></div><img src="assets/avatar.jpg" alt="Gabriel Souza"></div>
-      <div class="tag"><span class="dot"></span>@GaviCode</div>
-      <div class="hint" data-i="hint">arraste para girar a rede · cada ponto é um projeto</div>
-    </div>
-  </div>
+<a class="pula" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo">
+<a class="marca" href="index.html">Gabriel Souza</a>
+<nav aria-label="Menu"><a href="#tecnologias">Tecnologias</a><a href="#caso">Casos</a><a href="#linguagens">Código</a><a href="#sistemas">Sistemas</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a><a class="n-cv" href="curriculo.html">Currículo</a></nav>
+<button class="b-cmd" type="button" data-cmd hidden><span class="gr">Comandos <kbd>Ctrl K</kbd></span><span class="pq">Menu</span></button>
+<a class="idioma" href="en/index.html" hreflang="en" lang="en" data-idioma="en">English</a>
+</header>
+<main id="conteudo" tabindex="-1">
+<section class="capa" id="top">
+<div class="riscos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<h1 aria-label="Gabriel Souza"><span aria-hidden="true"><span class="t"><i>G</i><i>a</i><i>b</i><i>r</i><i>i</i><i>e</i><i>l</i></span> <span class="t"><i>S</i><i>o</i><i>u</i><i>z</i><i>a</i></span></span></h1>
+<div class="retrato" data-retrato="capa"><img src="assets/novo/gabriel.webp" srcset="assets/novo/gabriel-560.webp 560w, assets/novo/gabriel.webp 867w" sizes="(max-width:900px) 84vw, 40vw" width="867" height="1136" alt="Foto de Gabriel Souza, de óculos, barba, paletó preto e braços cruzados" fetchpriority="high"></div>
+<div class="frase"><p class="aberto">Aberto a vagas e projetos remotos</p><p class="diz">Administrador de TI e encarregado de dados (DPO). Automatizo trabalho repetitivo com Python, TypeScript e SQL, e protejo os dados que passam por ele.</p>
+<p class="acoes"><a class="bt" href="curriculo.html">Ver currículo</a><a class="bt claro" href="https://www.linkedin.com/in/gabrielvsouza/" target="_blank" rel="noopener">Falar no LinkedIn</a></p></div>
+<button class="pausa" type="button" data-outro="Voltar movimento" hidden>Parar movimento</button>
 </section>
-
-<!-- ================= SIGA ================= -->
-<section style="padding-top:30px">
-  <div class="wrap">
-    <div class="follow rv" id="follow">
-      <div class="cmd">$ follow --everywhere</div>
-      <h3><span data-i="follow">Siga @GaviCode</span><span class="cur" aria-hidden="true"></span></h3>
-      <p data-i="follow_p">Bastidores de TI de verdade: automação, segurança e o que só aparece em produção.</p>
-      <div class="icons" id="icons"></div>
-    </div>
-  </div>
+<dl class="ficha"><div><dt>Hoje</dt><dd>TI e LGPD numa rede de varejo com cerca de 80 unidades e 400 computadores</dd></div><div><dt>Ferramentas</dt><dd>Python, TypeScript, SQL Server, Docker, Linux e Windows Server</dd></div><div><dt>Formação</dt><dd>Ciência da Computação, pós em Segurança da Informação e MBA em Processos</dd></div><div><dt>Falar comigo</dt><dd><a href="https://www.linkedin.com/in/gabrielvsouza/" target="_blank" rel="noopener">LinkedIn</a><br><a href="mailto:gavicoding@gmail.com">gavicoding@gmail.com</a></dd></div></dl>
+<section class="tec" id="tecnologias">
+<div class="cab"><h2 class="abre">Com o que eu trabalho</h2><p>Passe o mouse ou toque num nome para ver onde usei.</p></div>
+<div class="muro"><div class="grupo"><h3>Linguagens</h3><ul><li><button type="button" class="g" data-onde="Oito das minhas ferramentas abertas, como GaviTax, GaviMask e GaviSync, e os robôs do trabalho.">Python</button></li><li><button type="button" class="g" data-onde="GaviWatch, GaviCNPJ e o controle de cobranças da GaviCode.">TypeScript</button></li><li><button type="button" class="g" data-onde="GaviSQL: casos de SQL Server que resolvi, refeitos com dados inventados.">SQL</button></li><li><button type="button" class="g" data-onde="GaviAccess, GaviHunt e GaviOps: auditoria e rotina de Windows.">PowerShell</button></li><li><button type="button" class="m" data-onde="Esta página inteira, sem framework.">JavaScript</button></li><li><button type="button" class="m" data-onde="GaviClean, um programa de Windows.">C# e .NET</button></li><li><button type="button" class="m" data-onde="Backup e checagem de servidor no GaviOps.">Bash</button></li><li><button type="button" class="m" data-onde="Esta página, do desenho à acessibilidade.">HTML e CSS</button></li></ul></div><div class="grupo"><h3>Servidores e nuvem</h3><ul><li><button type="button" class="g" data-onde="GaviTax, GaviMask, GaviSync e GaviWatch já vêm prontos para rodar em container.">Docker</button></li><li><button type="button" class="g" data-onde="O servidor onde rodam os meus sistemas, e os scripts do GaviOps para Debian e Ubuntu.">Linux</button></li><li><button type="button" class="g" data-onde="Rotina do trabalho: servidores, acesso remoto e políticas.">Windows Server</button></li><li><button type="button" class="m" data-onde="Contas, grupos e políticas no trabalho. A auditoria está aberta no GaviAccess.">Active Directory</button></li><li><button type="button" class="g" data-onde="Roda os testes das minhas ferramentas a cada mudança.">GitHub Actions</button></li><li><button type="button" class="m" data-onde="Modelo com certificado dos dois lados no GaviOps.">Nginx</button></li><li><button type="button" class="m" data-onde="Backup agendado do PostgreSQL no GaviOps.">systemd</button></li><li><button type="button" class="m" data-onde="Endereço e proteção do site da GaviCode.">Cloudflare</button></li><li><button type="button" class="m" data-onde="Guia para rodar o GaviSync no Cloud Run.">Google Cloud</button></li><li><button type="button" class="m" data-onde="Esta página e as 14 ferramentas têm histórico no GitHub.">Git</button></li></ul></div><div class="grupo"><h3>Dados</h3><ul><li><button type="button" class="g" data-onde="O banco do trabalho: consulta lenta, trava e replicação.">SQL Server</button></li><li><button type="button" class="g" data-onde="Banco do controle de cobranças e o backup automático do GaviOps.">PostgreSQL</button></li><li><button type="button" class="m" data-onde="Um dos destinos do GaviSync.">MySQL</button></li><li><button type="button" class="m" data-onde="Um dos destinos do GaviSync.">SQLite</button></li><li><button type="button" class="m" data-onde="O GaviSync busca na API só o que mudou.">OData</button></li></ul></div><div class="grupo"><h3>Web e integração</h3><ul><li><button type="button" class="g" data-onde="O painel que caiu de 6,8 para 0,1 segundo.">Next.js</button></li><li><button type="button" class="g" data-onde="GaviWatch e o controle de cobranças.">Node.js</button></li><li><button type="button" class="m" data-onde="Uso no trabalho ou em projeto fechado, então não tenho código aberto para mostrar.">React</button></li><li><button type="button" class="m" data-onde="Uso no trabalho ou em projeto fechado, então não tenho código aberto para mostrar.">FastAPI</button></li><li><button type="button" class="m" data-onde="A torre 3D da GaviCode e o meu retrato lá em cima, que vira código.">Three.js e WebGL</button></li><li><button type="button" class="m" data-onde="O canal do agente que acompanha cerca de 400 computadores.">WebSockets</button></li><li><button type="button" class="m" data-onde="Mapa de um site de 7 páginas, para achar a unidade mais perto.">Leaflet</button></li><li><button type="button" class="m" data-onde="Abre esta página num navegador de verdade e confere cada tela.">Playwright</button></li><li><button type="button" class="m" data-onde="As telas do GaviClean.">WPF</button></li><li><button type="button" class="m" data-onde="Uso no trabalho ou em projeto fechado, então não tenho código aberto para mostrar.">Tailwind CSS</button></li><li><button type="button" class="m" data-onde="Uso no trabalho ou em projeto fechado, então não tenho código aberto para mostrar.">Prisma</button></li></ul></div><div class="grupo"><h3>Segurança e privacidade</h3><ul><li><button type="button" class="g" data-onde="Encarregado de dados (DPO) no trabalho, e conformidade em empresas e igrejas. O registro de tratamento está aberto no GaviLGPD.">LGPD e GDPR</button></li><li><button type="button" class="g" data-onde="Testes no trabalho, com plano de correção.">OWASP Top 10</button></li><li><button type="button" class="m" data-onde="O GaviHunt procura esses sinais de ataque nos logs do Windows.">MITRE ATT&amp;CK</button></li><li><button type="button" class="m" data-onde="Leitura de logs do Windows no GaviHunt, sem alterar nada.">Análise de incidente</button></li><li><button type="button" class="m" data-onde="E-mail do domínio da GaviCode.">DKIM, SPF e DMARC</button></li><li><button type="button" class="m" data-onde="Acesso ao banco com prazo e aprovação, no trabalho.">Acesso mínimo</button></li><li><button type="button" class="m" data-onde="O GaviShield-AI confere a configuração que os agentes de IA leem.">MCP</button></li><li><button type="button" class="m" data-onde="Uso no trabalho ou em projeto fechado, então não tenho código aberto para mostrar.">ClamAV</button></li></ul></div><div class="grupo"><h3>Produto e operação</h3><ul><li><button type="button" class="g" data-onde="Requisitos, homologação, virada de sistema e treinamento.">Product Owner</button></li><li><button type="button" class="m" data-onde="Implantação de sistema de gestão, com as duas versões rodando em paralelo.">ERP</button></li><li><button type="button" class="m" data-onde="GaviNota e GaviTax, e a entrada automática de notas no trabalho.">NF-e</button></li><li><button type="button" class="m" data-onde="Central de chamados: robô que busca imagens das câmeras e a limpeza de 109 mil chamados antigos.">GLPI e ITSM</button></li><li><button type="button" class="m" data-onde="A GaviMedia prepara os posts das minhas redes, e eu aprovo.">Agentes de IA</button></li><li><button type="button" class="m" data-onde="Uso no trabalho ou em projeto fechado, então não tenho código aberto para mostrar.">Kanban</button></li></ul></div></div>
+<p class="onde-usei" aria-hidden="true"><b></b> <span>Escolha um nome acima.</span></p>
 </section>
-
-<!-- ================= SOBRE + TERMINAL ================= -->
-<section id="sobre">
-  <div class="wrap about">
-    <div class="rv">
-      <div class="sh"><div class="p"><b>gabriel@gavicode</b>:~$ <span data-i="p_sobre">cat sobre.md</span></div>
-        <h2 data-i="h_sobre">Do problema à <span class="g">prova de que funciona</span>.</h2></div>
-      <p data-i="a1">Sou o Gabriel, da TI. Quase tudo que construo nasceu de um problema que se repetia no trabalho: <b>fila que parava sem avisar, nota fiscal digitada à mão, acesso ao banco que ninguém lembrava de tirar.</b></p>
-      <p data-i="a2">Eu escrevo a ferramenta, coloco em produção e mostro o antes e o depois. Quando ela serve para mais gente, publico aberta.</p>
-      <p data-i="a3">Ciência da Computação, pós em Segurança da Informação, MBA em Processos, especialização em Segurança Cibernética na UTFPR e voluntário no Comitê de Segurança da APDADOS desde 2021.</p>
-    </div>
-    <div class="term rv">
-      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>gabriel@gavicode: ~</span></div>
-      <div class="out" id="out"></div>
-      <div class="qk" id="qk"></div>
-      <div class="row"><span class="c" style="color:var(--gr)">$</span><input id="cmd" autocomplete="off" spellcheck="false" data-it="cmd" placeholder="digite help e Enter"></div>
-    </div>
-  </div>
+<section class="lgpd" id="lgpd"><h2 class="abre">LGPD na prática, dentro e fora da TI</h2>
+<ul class="prod"><li><h3>Desde 2021</h3><p>Faço parte do Comitê de Segurança da APDADOS, como voluntário.</p></li><li><h3>Empresas e igrejas</h3><p>Atuei no mapeamento de dados e na conformidade com a LGPD.</p></li><li><h3>Hoje</h3><p>Sou o encarregado de dados (DPO) numa rede de varejo com cerca de 80 unidades.</p></li></ul>
+<p><a class="lig" href="https://github.com/gavicode/GaviLGPD" target="_blank" rel="noopener">Ver a ferramenta que organiza o registro de dados</a></p></section>
+<section class="caso" id="caso">
+<div class="cab"><h2 class="abre">Um painel levava 6,8 segundos para abrir. Agora leva 0,1.</h2><div><p>Ele perguntava ao banco de dados unidade por unidade: 85 consultas a cada abertura. Troquei por uma só, que já volta com tudo somado.</p><p><a class="lig" href="caso-painel.html">Ler o caso completo</a></p></div></div>
+<div class="corrida" data-corre data-lendo="Parar" data-novo="Abrir de novo" data-fim="Pronto: o painel antigo abriu em 6,8 segundos e o novo em 0,1.">
+<div class="lado"><p class="rot">Antes</p><p class="tempo"><b data-t="6.8">6,8</b> s</p><div class="quadros" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>85 consultas, uma por unidade</p></div>
+<div class="lado"><p class="rot">Depois</p><p class="tempo"><b data-t="0.1">0,1</b> s</p><div class="quadros" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>1 consulta com tudo somado</p></div>
+<p class="pe"><button class="bt amarelo" type="button" hidden>Abrir os dois painéis</button><span>Simulação com os tempos do caso real: cada quadrado é uma unidade.</span></p>
+<p class="so-leitor" role="status"></p>
+</div>
 </section>
-
-<!-- ================= PROJETOS ================= -->
-<section id="projetos">
-  <div class="wrap">
-    <div class="sh rv"><div class="p"><b>gabriel@gavicode</b>:~$ <span data-i="p_proj">ls ~/projetos</span></div>
-      <h2 data-i="h_proj">Ferramentas que <span class="g">você pode usar</span>.</h2>
-      <p class="lead" data-i="l_proj">Cada uma nasceu de uma dor real. Clique para ver o problema, a solução e o resultado.</p></div>
-    <div class="filters rv" id="filters"></div>
-    <div class="grid" id="grid"></div>
-  </div>
+<section class="caso notas">
+<div class="cab"><h2 class="abre">Mais de 40 mil notas por mês, sem ninguém procurando a que faltou.</h2><div><p>Antes, alguém escolhia as datas e reprocessava tudo à mão. Hoje um programa busca as novas a cada 10 minutos e, uma vez por dia, confere se faltou alguma.</p><p><a class="lig" href="caso-notas.html">Ler o caso das notas</a></p></div></div>
+<figure class="dia"><div aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p aria-hidden="true"><span>0h</span><span>12h</span><span>24h</span></p><figcaption>Um dia inteiro: cada traço é uma busca, a cada 10 minutos.</figcaption></figure>
 </section>
+<section class="ling" id="linguagens">
+<div class="cab"><h2 class="abre">O código está aberto para conferir</h2><p>Escolha uma. O trecho saiu de um projeto meu que está aberto no GitHub.</p></div>
+<div class="mesa"><div class="abas"><a href="#l-python" id="a-python">Python</a><a href="#l-sql" id="a-sql">SQL</a><a href="#l-typescript" id="a-typescript">TypeScript</a><a href="#l-powershell" id="a-powershell">PowerShell</a><a href="#l-csharp" id="a-csharp">C#</a><a href="#l-docker" id="a-docker">Docker</a><a href="#l-linux" id="a-linux">Linux</a></div><div class="provas"><div class="prova" id="l-python" aria-labelledby="a-python"><h3>Python</h3><p>Confere os dígitos do CPF antes de cobrir, para não gerar alarme falso.</p>
+<pre tabindex="0"><code>def is_valid_cpf(value: str) -&gt; bool:
+    &quot;&quot;&quot;Validate Brazilian CPF using official mod-11 check digits.&quot;&quot;&quot;
+    digits = _digits_only(value)
+    if len(digits) != 11 or len(set(digits)) == 1:
+        return False
 
-<!-- ================= PRODUÇÃO ================= -->
-<section id="producao">
-  <div class="wrap">
-    <div class="sh rv"><div class="p"><b>gabriel@gavicode</b>:~$ <span data-i="p_prod">cat producao.map</span></div>
-      <h2 data-i="h_prod">O que roda <span class="g">24 horas por dia</span>.</h2>
-      <p class="lead" data-i="l_prod">Código fechado, nomes e dados removidos. É assim que as peças conversam.</p></div>
-    <div class="frame rv"><img data-img="infra" src="assets/pt/infra.svg" alt="Mapa da infraestrutura em produção"></div>
-  </div>
+    first_sum = sum(int(d) * w for d, w in zip(digits[:9], range(10, 1, -1)))
+    first_digit = (first_sum * 10) % 11 % 10
+    if int(digits[9]) != first_digit:
+        return False
+    # ...</code></pre>
+<p class="arq"><a href="https://github.com/gavicode/GaviMask/blob/main/src/pii_guard/validators.py" target="_blank" rel="noopener">Ver o arquivo inteiro</a></p><div class="onde"><h4>Onde uso</h4><ul><li><a href="https://github.com/gavicode/GaviTax" target="_blank" rel="noopener">GaviTax</a></li><li><a href="https://github.com/gavicode/GaviShield-AI" target="_blank" rel="noopener">GaviShield-AI</a></li><li><a href="https://github.com/gavicode/GaviMail" target="_blank" rel="noopener">GaviMail</a></li><li><a href="https://github.com/gavicode/GaviSync" target="_blank" rel="noopener">GaviSync</a></li><li><a href="https://github.com/gavicode/GaviHunt" target="_blank" rel="noopener">GaviHunt</a></li><li><a href="https://github.com/gavicode/GaviNota" target="_blank" rel="noopener">GaviNota</a></li><li><a href="https://github.com/gavicode/GaviLGPD" target="_blank" rel="noopener">GaviLGPD</a></li><li><a href="https://github.com/gavicode/GaviMask" target="_blank" rel="noopener">GaviMask</a></li></ul></div></div><div class="prova" id="l-sql" aria-labelledby="a-sql"><h3>SQL</h3><p>Segunda parte de uma consulta que estourava o tempo: primeiro separa o que está pendente, depois soma por loja.</p>
+<pre tabindex="0"><code>SELECT
+    s.store_code,
+    s.store_name,
+    COUNT(*)                                   AS contingency_docs,
+    SUM(p.still_pending)                       AS still_pending_docs,
+    MIN(CASE WHEN p.still_pending = 1 THEN p.first_contingency_at END) AS oldest_pending_at
+FROM #pending AS p
+JOIN dbo.stores AS s ON s.store_id = p.store_id
+GROUP BY s.store_code, s.store_name
+ORDER BY still_pending_docs DESC, oldest_pending_at;</code></pre>
+<p class="arq"><a href="https://github.com/gavicode/GaviSQL/blob/main/queries/06_contingency_backlog_two_stage.sql" target="_blank" rel="noopener">Ver o arquivo inteiro</a></p><div class="onde"><h4>Onde uso</h4><ul><li><a href="https://github.com/gavicode/GaviSQL" target="_blank" rel="noopener">GaviSQL</a></li><li><a href="https://github.com/gavicode/GaviTax" target="_blank" rel="noopener">GaviTax</a></li></ul></div></div><div class="prova" id="l-typescript" aria-labelledby="a-typescript"><h3>TypeScript</h3><p>Separa uma fila cheia que está andando de uma fila que travou.</p>
+<pre tabindex="0"><code>const baseline = history[windowStartIdx];
+const drainedDelta = Math.max(0, latest.processedTotal - baseline.processedTotal);
+// ...
+} else if (drainedDelta &gt; 0 || latest.pendingCount &lt; baseline.pendingCount) {
+  status = &quot;HIGH_LOAD&quot;;
+// ...
+} else {
+  status = &quot;STALLED&quot;;
+// ...</code></pre>
+<p class="arq"><a href="https://github.com/gavicode/GaviWatch/blob/main/src/engine/classifier.ts" target="_blank" rel="noopener">Ver o arquivo inteiro</a></p><div class="onde"><h4>Onde uso</h4><ul><li><a href="https://github.com/gavicode/GaviWatch" target="_blank" rel="noopener">GaviWatch</a></li><li><a href="https://github.com/gavicode/GaviCNPJ" target="_blank" rel="noopener">GaviCNPJ</a></li></ul></div></div><div class="prova" id="l-powershell" aria-labelledby="a-powershell"><h3>PowerShell</h3><p>Acha conta de rede criada há semanas que ninguém nunca usou.</p>
+<pre tabindex="0"><code>if ($null -eq $user.LastLogonDate -and $null -ne $user.WhenCreated) {
+    $age = [int][math]::Floor(($now - $user.WhenCreated).TotalDays)
+    if ($age -gt $NeverLoggedOnDays) {
+        $findings.Add((&amp; $newFinding &#x27;AAA008&#x27; $user (&quot;Created {0:yyyy-MM-dd} ({1} days ago) and never logged on.&quot; -f $user.WhenCreated, $age) $groups $escalate))
+    }
+}</code></pre>
+<p class="arq"><a href="https://github.com/gavicode/GaviAccess/blob/main/AdAccessAudit/Private/Get-AuditFinding.ps1" target="_blank" rel="noopener">Ver o arquivo inteiro</a></p><div class="onde"><h4>Onde uso</h4><ul><li><a href="https://github.com/gavicode/GaviAccess" target="_blank" rel="noopener">GaviAccess</a></li><li><a href="https://github.com/gavicode/GaviHunt" target="_blank" rel="noopener">GaviHunt</a></li><li><a href="https://github.com/gavicode/GaviOps" target="_blank" rel="noopener">GaviOps</a></li></ul></div></div><div class="prova" id="l-csharp" aria-labelledby="a-csharp"><h3>C#</h3><p>Cria, com um clique, um ponto de restauração do Windows para dar para voltar atrás.</p>
+<pre tabindex="0"><code>using var classeRestauracao = new ManagementClass(@&quot;root\default&quot;, &quot;SystemRestore&quot;, null);
+using var parametros = classeRestauracao.GetMethodParameters(&quot;CreateRestorePoint&quot;);
+parametros[&quot;Description&quot;] = descricao;
+parametros[&quot;RestorePointType&quot;] = 12; // MODIFY_SETTINGS
+parametros[&quot;EventType&quot;] = 100; // BEGIN_SYSTEM_CHANGE</code></pre>
+<p class="arq"><a href="https://github.com/gavicode/GaviClean/blob/main/src/OtimizaPC/Services/SystemMaintenanceService.cs" target="_blank" rel="noopener">Ver o arquivo inteiro</a></p><div class="onde"><h4>Onde uso</h4><ul><li><a href="https://github.com/gavicode/GaviClean" target="_blank" rel="noopener">GaviClean</a></li></ul></div></div><div class="prova" id="l-docker" aria-labelledby="a-docker"><h3>Docker</h3><p>Empacota a ferramenta com o mínimo e roda com um usuário comum, nunca como administrador.</p>
+<pre tabindex="0"><code>FROM python:3.12-slim
+RUN useradd --create-home --uid 10001 auditor
+WORKDIR /app
+COPY pyproject.toml README.md LICENSE THIRD_PARTY_NOTICES.md ./
+COPY src ./src
+RUN pip install --no-cache-dir . &amp;&amp; rm -rf /root/.cache
+USER auditor
+EXPOSE 8080</code></pre>
+<p class="arq"><a href="https://github.com/gavicode/GaviTax/blob/main/Dockerfile" target="_blank" rel="noopener">Ver o arquivo inteiro</a></p><div class="onde"><h4>Onde uso</h4><ul><li><a href="https://github.com/gavicode/GaviTax" target="_blank" rel="noopener">GaviTax</a></li><li><a href="https://github.com/gavicode/GaviMask" target="_blank" rel="noopener">GaviMask</a></li><li><a href="https://github.com/gavicode/GaviSync" target="_blank" rel="noopener">GaviSync</a></li><li><a href="https://github.com/gavicode/GaviWatch" target="_blank" rel="noopener">GaviWatch</a></li></ul></div></div><div class="prova" id="l-linux" aria-labelledby="a-linux"><h3>Linux</h3><p>Antes de copiar o banco, confere se já há um backup rodando e se cabe no disco.</p>
+<pre tabindex="0"><code># Lock (evita sobreposição se um dump demorar mais que o intervalo do timer)
+exec 9&gt;&quot;${BACKUP_DIR}/.lock&quot;
+flock -n 9 || { log &quot;já existe um backup em andamento, saindo&quot;; exit 0; }
+
+# Espaço livre mínimo
+free_gb=$(df -P --block-size=1G &quot;$BACKUP_DIR&quot; | awk &#x27;NR==2 {print $4}&#x27;)
+if (( free_gb &lt; MIN_FREE_GB )); then
+  log &quot;ERRO: só ${free_gb} GB livres em ${BACKUP_DIR} (mínimo ${MIN_FREE_GB})&quot;
+  exit 1
+fi</code></pre>
+<p class="arq"><a href="https://github.com/gavicode/GaviOps/blob/main/linux/backup-postgres-docker.sh" target="_blank" rel="noopener">Ver o arquivo inteiro</a></p><div class="onde"><h4>Onde uso</h4><ul><li><a href="https://github.com/gavicode/GaviOps" target="_blank" rel="noopener">GaviOps</a></li></ul></div></div></div></div>
 </section>
-
-<!-- ================= STACK ================= -->
-<section id="stack">
-  <div class="wrap">
-    <div class="sh rv"><div class="p"><b>gabriel@gavicode</b>:~$ stack --all</div>
-      <h2 data-i="h_stack">Com o que <span class="g">eu trabalho</span>.</h2></div>
-    <div class="frame rv"><img data-img="stack" src="assets/pt/stack.svg" alt="Pilha de tecnologias"></div>
-  </div>
+<section class="sis" id="sistemas">
+<div class="cab"><h2 class="abre">Sistemas que eu construo na GaviCode</h2><div><p>A GaviCode é a minha empresa. Estes são sistemas que estou construindo, com a situação real de cada um hoje.</p><p><a class="lig" href="https://gavicode.com" target="_blank" rel="noopener">Conhecer a GaviCode</a></p></div></div>
 </section>
-
-<!-- ================= ATIVIDADE ================= -->
-<section id="atividade">
-  <div class="wrap">
-    <div class="sh rv"><div class="p"><b>gabriel@gavicode</b>:~$ git log --since="1 year"</div>
-      <h2 data-i="h_ativ">Atividade <span class="g">ao vivo</span>.</h2>
-      <p class="lead" data-i="l_ativ">Números reais do GitHub, atualizados todo dia.</p></div>
-    <div class="frame rv" style="margin-bottom:22px"><img data-img="top" src="https://raw.githubusercontent.com/gavicode/gavicode/output/top-pt.svg" alt="gavicode-top" loading="lazy"></div>
-    <div class="duo">
-      <div class="frame rv"><img data-img="stats" src="https://raw.githubusercontent.com/gavicode/gavicode/output/stats-pt.svg" alt="Estatísticas do GitHub" loading="lazy"></div>
-      <div class="frame rv" style="background:#0d1117;padding:14px"><img data-img="contrib" src="https://raw.githubusercontent.com/gavicode/gavicode/output/contrib-dark-pt.svg" alt="Gráfico de contribuições animado" loading="lazy"></div>
-    </div>
-  </div>
+<ul class="pilha"><li class="s0"><div><h3>Agenda online</h3><p>A profissional manda um link e a cliente marca sozinha. Folga, almoço, tempo de cada serviço e pergunta antes da reserva, tudo muda pelo celular.</p><p class="sit"><b>Situação:</b> No ar, em teste com a primeira profissional</p></div><div class="v-agenda" aria-hidden="true"><div><b>seg</b><i></i><i class=x></i><i class=x></i><i></i><i class=x></i></div><div><b>ter</b><i class=x></i><i></i><i class=x></i><i class=x></i><i></i></div><div><b>qua</b><i></i><i class=x></i><i></i><i class=x></i><i></i></div><div><b>qui</b><i class=x></i><i class=x></i><i></i><i class=x></i><i class=x></i></div><div><b>sex</b><i class=x></i><i></i><i class=x></i><i></i><i></i></div></div></li><li class="s1"><div><h3>GaviMedia</h3><p>Uma equipe de agentes de IA acha a notícia, escreve, faz a arte e adapta para cada rede. Nenhum post sai sem a minha aprovação.</p><p class="sit"><b>Situação:</b> No ar, nas minhas redes</p></div><div class="v-media" aria-hidden="true"><span>Notícia</span><span>Reels</span><span>Feed</span><span>X</span><span>Newsletter</span><span>Shorts</span></div></li><li class="s2"><div><h3>Painel central</h3><p>Todos os meus sistemas numa tela só: o que está no ar, o que caiu e o que precisa de mim.</p><p class="sit"><b>Situação:</b> Em uso, só para mim</p></div><div class="v-central" aria-hidden="true"><p><b>Agenda</b><svg viewBox="0 0 320 48" preserveAspectRatio="none"><path d="M0 24H40L50 6L62 42L72 24H130L140 12L150 34L158 24H220L230 4L242 44L252 24H320" pathLength="1"/></svg><i></i></p><p><b>Financeiro</b><svg viewBox="0 0 320 48" preserveAspectRatio="none"><path d="M0 24H40L50 6L62 42L72 24H130L140 12L150 34L158 24H220L230 4L242 44L252 24H320" pathLength="1"/></svg><i></i></p><p><b>Redes</b><svg viewBox="0 0 320 48" preserveAspectRatio="none"><path d="M0 24H40L50 6L62 42L72 24H130L140 12L150 34L158 24H220L230 4L242 44L252 24H320" pathLength="1"/></svg><i></i></p><p><b>Site</b><svg viewBox="0 0 320 48" preserveAspectRatio="none"><path d="M0 24H40L50 6L62 42L72 24H130L140 12L150 34L158 24H220L230 4L242 44L252 24H320" pathLength="1"/></svg><i></i></p></div></li><li class="s3"><div><h3>Torre GaviCode</h3><p>A empresa em 3D, num prédio que vai dar para visitar. Cada andar é um setor, e o pedido passa de mesa em mesa.</p><p class="sit"><b>Situação:</b> Em construção</p></div><div class="v-torre"><svg viewBox="150 -20 340 560" aria-hidden="true"><g class="andar"><polygon class="e" points="160.7,430.0 320.0,522.0 320.0,497.0 160.7,405.0"/><polygon class="d" points="320.0,522.0 479.3,430.0 479.3,405.0 320.0,497.0"/><polygon class="c" points="160.7,405.0 320.0,497.0 479.3,405.0 320.0,313.0"/><path class="j" d="M169.3,428.0L185.8,437.5L185.8,425.5L169.3,416.0Z"/><path class="j" d="M328.7,510.0L345.1,500.5L345.1,488.5L328.7,498.0Z"/><path class="j l" d="M195.9,443.3L212.3,452.8L212.3,440.8L195.9,431.3Z"/><path class="j" d="M355.2,494.7L371.7,485.2L371.7,473.2L355.2,482.7Z"/><path class="j l" d="M222.4,458.7L238.9,468.2L238.9,456.2L222.4,446.7Z"/><path class="j" d="M381.8,479.3L398.2,469.8L398.2,457.8L381.8,467.3Z"/><path class="j l" d="M249.0,474.0L265.5,483.5L265.5,471.5L249.0,462.0Z"/><path class="j" d="M408.3,464.0L424.8,454.5L424.8,442.5L408.3,452.0Z"/><path class="j" d="M275.5,489.3L292.0,498.8L292.0,486.8L275.5,477.3Z"/><path class="j" d="M434.9,448.7L451.4,439.2L451.4,427.2L434.9,436.7Z"/><path class="j l" d="M302.1,504.7L318.6,514.2L318.6,502.2L302.1,492.7Z"/><path class="j" d="M461.4,433.3L477.9,423.8L477.9,411.8L461.4,421.3Z"/></g><g class="andar"><polygon class="e" points="160.7,397.0 320.0,489.0 320.0,464.0 160.7,372.0"/><polygon class="d" points="320.0,489.0 479.3,397.0 479.3,372.0 320.0,464.0"/><polygon class="c" points="160.7,372.0 320.0,464.0 479.3,372.0 320.0,280.0"/><path class="j l" d="M169.3,395.0L185.8,404.5L185.8,392.5L169.3,383.0Z"/><path class="j l" d="M328.7,477.0L345.1,467.5L345.1,455.5L328.7,465.0Z"/><path class="j" d="M195.9,410.3L212.3,419.8L212.3,407.8L195.9,398.3Z"/><path class="j l" d="M355.2,461.7L371.7,452.2L371.7,440.2L355.2,449.7Z"/><path class="j l" d="M222.4,425.7L238.9,435.2L238.9,423.2L222.4,413.7Z"/><path class="j l" d="M381.8,446.3L398.2,436.8L398.2,424.8L381.8,434.3Z"/><path class="j l" d="M249.0,441.0L265.5,450.5L265.5,438.5L249.0,429.0Z"/><path class="j l" d="M408.3,431.0L424.8,421.5L424.8,409.5L408.3,419.0Z"/><path class="j l" d="M275.5,456.3L292.0,465.8L292.0,453.8L275.5,444.3Z"/><path class="j l" d="M434.9,415.7L451.4,406.2L451.4,394.2L434.9,403.7Z"/><path class="j" d="M302.1,471.7L318.6,481.2L318.6,469.2L302.1,459.7Z"/><path class="j l" d="M461.4,400.3L477.9,390.8L477.9,378.8L461.4,388.3Z"/></g><g class="andar"><polygon class="e" points="160.7,364.0 320.0,456.0 320.0,431.0 160.7,339.0"/><polygon class="d" points="320.0,456.0 479.3,364.0 479.3,339.0 320.0,431.0"/><polygon class="c" points="160.7,339.0 320.0,431.0 479.3,339.0 320.0,247.0"/><path class="j l" d="M169.3,362.0L185.8,371.5L185.8,359.5L169.3,350.0Z"/><path class="j l" d="M328.7,444.0L345.1,434.5L345.1,422.5L328.7,432.0Z"/><path class="j l" d="M195.9,377.3L212.3,386.8L212.3,374.8L195.9,365.3Z"/><path class="j l" d="M355.2,428.7L371.7,419.2L371.7,407.2L355.2,416.7Z"/><path class="j" d="M222.4,392.7L238.9,402.2L238.9,390.2L222.4,380.7Z"/><path class="j l" d="M381.8,413.3L398.2,403.8L398.2,391.8L381.8,401.3Z"/><path class="j l" d="M249.0,408.0L265.5,417.5L265.5,405.5L249.0,396.0Z"/><path class="j l" d="M408.3,398.0L424.8,388.5L424.8,376.5L408.3,386.0Z"/><path class="j l" d="M275.5,423.3L292.0,432.8L292.0,420.8L275.5,411.3Z"/><path class="j l" d="M434.9,382.7L451.4,373.2L451.4,361.2L434.9,370.7Z"/><path class="j l" d="M302.1,438.7L318.6,448.2L318.6,436.2L302.1,426.7Z"/><path class="j l" d="M461.4,367.3L477.9,357.8L477.9,345.8L461.4,355.3Z"/></g><g class="andar"><polygon class="e" points="160.7,331.0 320.0,423.0 320.0,398.0 160.7,306.0"/><polygon class="d" points="320.0,423.0 479.3,331.0 479.3,306.0 320.0,398.0"/><polygon class="c" points="160.7,306.0 320.0,398.0 479.3,306.0 320.0,214.0"/><path class="j l" d="M169.3,329.0L185.8,338.5L185.8,326.5L169.3,317.0Z"/><path class="j" d="M328.7,411.0L345.1,401.5L345.1,389.5L328.7,399.0Z"/><path class="j l" d="M195.9,344.3L212.3,353.8L212.3,341.8L195.9,332.3Z"/><path class="j" d="M355.2,395.7L371.7,386.2L371.7,374.2L355.2,383.7Z"/><path class="j l" d="M222.4,359.7L238.9,369.2L238.9,357.2L222.4,347.7Z"/><path class="j" d="M381.8,380.3L398.2,370.8L398.2,358.8L381.8,368.3Z"/><path class="j" d="M249.0,375.0L265.5,384.5L265.5,372.5L249.0,363.0Z"/><path class="j" d="M408.3,365.0L424.8,355.5L424.8,343.5L408.3,353.0Z"/><path class="j l" d="M275.5,390.3L292.0,399.8L292.0,387.8L275.5,378.3Z"/><path class="j" d="M434.9,349.7L451.4,340.2L451.4,328.2L434.9,337.7Z"/><path class="j l" d="M302.1,405.7L318.6,415.2L318.6,403.2L302.1,393.7Z"/><path class="j" d="M461.4,334.3L477.9,324.8L477.9,312.8L461.4,322.3Z"/></g><g class="andar"><polygon class="e" points="176.2,298.0 320.0,381.0 320.0,356.0 176.2,273.0"/><polygon class="d" points="320.0,381.0 463.8,298.0 463.8,273.0 320.0,356.0"/><polygon class="c" points="176.2,273.0 320.0,356.0 463.8,273.0 320.0,190.0"/><path class="j" d="M184.9,296.0L199.8,304.6L199.8,292.6L184.9,284.0Z"/><path class="j l" d="M328.7,369.0L343.5,360.4L343.5,348.4L328.7,357.0Z"/><path class="j l" d="M208.9,309.8L223.7,318.4L223.7,306.4L208.9,297.8Z"/><path class="j l" d="M352.6,355.2L367.5,346.6L367.5,334.6L352.6,343.2Z"/><path class="j l" d="M232.8,323.7L247.7,332.2L247.7,320.2L232.8,311.7Z"/><path class="j l" d="M376.6,341.3L391.4,332.8L391.4,320.8L376.6,329.3Z"/><path class="j l" d="M256.8,337.5L271.6,346.1L271.6,334.1L256.8,325.5Z"/><path class="j l" d="M400.5,327.5L415.4,318.9L415.4,306.9L400.5,315.5Z"/><path class="j" d="M280.7,351.3L295.6,359.9L295.6,347.9L280.7,339.3Z"/><path class="j l" d="M424.5,313.7L439.4,305.1L439.4,293.1L424.5,301.7Z"/><path class="j l" d="M304.7,365.2L319.6,373.7L319.6,361.7L304.7,353.2Z"/><path class="j l" d="M448.5,299.8L463.3,291.3L463.3,279.3L448.5,287.8Z"/></g><g class="andar"><polygon class="e" points="176.2,265.0 320.0,348.0 320.0,323.0 176.2,240.0"/><polygon class="d" points="320.0,348.0 463.8,265.0 463.8,240.0 320.0,323.0"/><polygon class="c" points="176.2,240.0 320.0,323.0 463.8,240.0 320.0,157.0"/><path class="j l" d="M184.9,263.0L199.8,271.6L199.8,259.6L184.9,251.0Z"/><path class="j l" d="M328.7,336.0L343.5,327.4L343.5,315.4L328.7,324.0Z"/><path class="j" d="M208.9,276.8L223.7,285.4L223.7,273.4L208.9,264.8Z"/><path class="j l" d="M352.6,322.2L367.5,313.6L367.5,301.6L352.6,310.2Z"/><path class="j l" d="M232.8,290.7L247.7,299.2L247.7,287.2L232.8,278.7Z"/><path class="j l" d="M376.6,308.3L391.4,299.8L391.4,287.8L376.6,296.3Z"/><path class="j l" d="M256.8,304.5L271.6,313.1L271.6,301.1L256.8,292.5Z"/><path class="j l" d="M400.5,294.5L415.4,285.9L415.4,273.9L400.5,282.5Z"/><path class="j l" d="M280.7,318.3L295.6,326.9L295.6,314.9L280.7,306.3Z"/><path class="j l" d="M424.5,280.7L439.4,272.1L439.4,260.1L424.5,268.7Z"/><path class="j" d="M304.7,332.2L319.6,340.7L319.6,328.7L304.7,320.2Z"/><path class="j l" d="M448.5,266.8L463.3,258.3L463.3,246.3L448.5,254.8Z"/></g><g class="andar"><polygon class="e" points="176.2,232.0 320.0,315.0 320.0,290.0 176.2,207.0"/><polygon class="d" points="320.0,315.0 463.8,232.0 463.8,207.0 320.0,290.0"/><polygon class="c" points="176.2,207.0 320.0,290.0 463.8,207.0 320.0,124.0"/><path class="j l" d="M184.9,230.0L199.8,238.6L199.8,226.6L184.9,218.0Z"/><path class="j" d="M328.7,303.0L343.5,294.4L343.5,282.4L328.7,291.0Z"/><path class="j l" d="M208.9,243.8L223.7,252.4L223.7,240.4L208.9,231.8Z"/><path class="j" d="M352.6,289.2L367.5,280.6L367.5,268.6L352.6,277.2Z"/><path class="j" d="M232.8,257.7L247.7,266.2L247.7,254.2L232.8,245.7Z"/><path class="j" d="M376.6,275.3L391.4,266.8L391.4,254.8L376.6,263.3Z"/><path class="j l" d="M256.8,271.5L271.6,280.1L271.6,268.1L256.8,259.5Z"/><path class="j" d="M400.5,261.5L415.4,252.9L415.4,240.9L400.5,249.5Z"/><path class="j l" d="M280.7,285.3L295.6,293.9L295.6,281.9L280.7,273.3Z"/><path class="j" d="M424.5,247.7L439.4,239.1L439.4,227.1L424.5,235.7Z"/><path class="j l" d="M304.7,299.2L319.6,307.7L319.6,295.7L304.7,287.2Z"/><path class="j" d="M448.5,233.8L463.3,225.3L463.3,213.3L448.5,221.8Z"/></g><g class="andar"><polygon class="e" points="176.2,199.0 320.0,282.0 320.0,257.0 176.2,174.0"/><polygon class="d" points="320.0,282.0 463.8,199.0 463.8,174.0 320.0,257.0"/><polygon class="c" points="176.2,174.0 320.0,257.0 463.8,174.0 320.0,91.0"/><path class="j l" d="M184.9,197.0L199.8,205.6L199.8,193.6L184.9,185.0Z"/><path class="j l" d="M328.7,270.0L343.5,261.4L343.5,249.4L328.7,258.0Z"/><path class="j l" d="M208.9,210.8L223.7,219.4L223.7,207.4L208.9,198.8Z"/><path class="j l" d="M352.6,256.2L367.5,247.6L367.5,235.6L352.6,244.2Z"/><path class="j l" d="M232.8,224.7L247.7,233.2L247.7,221.2L232.8,212.7Z"/><path class="j l" d="M376.6,242.3L391.4,233.8L391.4,221.8L376.6,230.3Z"/><path class="j" d="M256.8,238.5L271.6,247.1L271.6,235.1L256.8,226.5Z"/><path class="j l" d="M400.5,228.5L415.4,219.9L415.4,207.9L400.5,216.5Z"/><path class="j l" d="M280.7,252.3L295.6,260.9L295.6,248.9L280.7,240.3Z"/><path class="j l" d="M424.5,214.7L439.4,206.1L439.4,194.1L424.5,202.7Z"/><path class="j l" d="M304.7,266.2L319.6,274.7L319.6,262.7L304.7,254.2Z"/><path class="j l" d="M448.5,200.8L463.3,192.3L463.3,180.3L448.5,188.8Z"/></g><g class="andar"><polygon class="e" points="191.8,166.0 320.0,240.0 320.0,215.0 191.8,141.0"/><polygon class="d" points="320.0,240.0 448.2,166.0 448.2,141.0 320.0,215.0"/><polygon class="c" points="191.8,141.0 320.0,215.0 448.2,141.0 320.0,67.0"/><path class="j" d="M200.5,164.0L213.7,171.6L213.7,159.6L200.5,152.0Z"/><path class="j l" d="M328.7,228.0L341.9,220.4L341.9,208.4L328.7,216.0Z"/><path class="j l" d="M221.9,176.3L235.1,184.0L235.1,172.0L221.9,164.3Z"/><path class="j l" d="M350.0,215.7L363.3,208.0L363.3,196.0L350.0,203.7Z"/><path class="j l" d="M243.2,188.7L256.5,196.3L256.5,184.3L243.2,176.7Z"/><path class="j l" d="M371.4,203.3L384.6,195.7L384.6,183.7L371.4,191.3Z"/><path class="j l" d="M264.6,201.0L277.8,208.6L277.8,196.6L264.6,189.0Z"/><path class="j l" d="M392.7,191.0L406.0,183.4L406.0,171.4L392.7,179.0Z"/><path class="j" d="M285.9,213.3L299.2,221.0L299.2,209.0L285.9,201.3Z"/><path class="j l" d="M414.1,178.7L427.3,171.0L427.3,159.0L414.1,166.7Z"/><path class="j l" d="M307.3,225.7L320.5,233.3L320.5,221.3L307.3,213.7Z"/><path class="j l" d="M435.5,166.3L448.7,158.7L448.7,146.7L435.5,154.3Z"/></g><g class="andar"><polygon class="e" points="191.8,133.0 320.0,207.0 320.0,182.0 191.8,108.0"/><polygon class="d" points="320.0,207.0 448.2,133.0 448.2,108.0 320.0,182.0"/><polygon class="c" points="191.8,108.0 320.0,182.0 448.2,108.0 320.0,34.0"/><path class="j l" d="M200.5,131.0L213.7,138.6L213.7,126.6L200.5,119.0Z"/><path class="j" d="M328.7,195.0L341.9,187.4L341.9,175.4L328.7,183.0Z"/><path class="j" d="M221.9,143.3L235.1,151.0L235.1,139.0L221.9,131.3Z"/><path class="j" d="M350.0,182.7L363.3,175.0L363.3,163.0L350.0,170.7Z"/><path class="j l" d="M243.2,155.7L256.5,163.3L256.5,151.3L243.2,143.7Z"/><path class="j" d="M371.4,170.3L384.6,162.7L384.6,150.7L371.4,158.3Z"/><path class="j l" d="M264.6,168.0L277.8,175.6L277.8,163.6L264.6,156.0Z"/><path class="j" d="M392.7,158.0L406.0,150.4L406.0,138.4L392.7,146.0Z"/><path class="j l" d="M285.9,180.3L299.2,188.0L299.2,176.0L285.9,168.3Z"/><path class="j" d="M414.1,145.7L427.3,138.0L427.3,126.0L414.1,133.7Z"/><path class="j" d="M307.3,192.7L320.5,200.3L320.5,188.3L307.3,180.7Z"/><path class="j" d="M435.5,133.3L448.7,125.7L448.7,113.7L435.5,121.3Z"/></g><g class="andar"><polygon class="e" points="191.8,100.0 320.0,174.0 320.0,149.0 191.8,75.0"/><polygon class="d" points="320.0,174.0 448.2,100.0 448.2,75.0 320.0,149.0"/><polygon class="c" points="191.8,75.0 320.0,149.0 448.2,75.0 320.0,1.0"/><path class="j l" d="M200.5,98.0L213.7,105.6L213.7,93.6L200.5,86.0Z"/><path class="j l" d="M328.7,162.0L341.9,154.4L341.9,142.4L328.7,150.0Z"/><path class="j l" d="M221.9,110.3L235.1,118.0L235.1,106.0L221.9,98.3Z"/><path class="j l" d="M350.0,149.7L363.3,142.0L363.3,130.0L350.0,137.7Z"/><path class="j" d="M243.2,122.7L256.5,130.3L256.5,118.3L243.2,110.7Z"/><path class="j l" d="M371.4,137.3L384.6,129.7L384.6,117.7L371.4,125.3Z"/><path class="j l" d="M264.6,135.0L277.8,142.6L277.8,130.6L264.6,123.0Z"/><path class="j l" d="M392.7,125.0L406.0,117.4L406.0,105.4L392.7,113.0Z"/><path class="j l" d="M285.9,147.3L299.2,155.0L299.2,143.0L285.9,135.3Z"/><path class="j l" d="M414.1,112.7L427.3,105.0L427.3,93.0L414.1,100.7Z"/><path class="j l" d="M307.3,159.7L320.5,167.3L320.5,155.3L307.3,147.7Z"/><path class="j l" d="M435.5,100.3L448.7,92.7L448.7,80.7L435.5,88.3Z"/></g></svg></div></li></ul>
+<ul class="outros"><li><h3>Controle de cobranças</h3><p>Contas da pessoa, da família e da empresa, com cobrança por Pix e boleto.</p><p><b>Situação:</b> Em teste, ainda fechado</p></li><li><h3>GaviSec</h3><p>Varre os meus sistemas atrás de falha e avisa o que consertar.</p><p><b>Situação:</b> Em uso, só nos meus sistemas</p></li><li><h3>Site da GaviCode</h3><p>A página da empresa, com o que ela faz e como falar com ela.</p><p><b>Situação:</b> No ar</p></li></ul>
+<section class="fechado" id="producao">
+<h2 class="abre">O que roda hoje e eu não posso mostrar</h2>
+<p class="conta">O código é fechado, então conto só o que cada trabalho resolveu. Empresa: <button class="tarja" type="button" aria-label="Nome da empresa, coberto de propósito. Toque para tentar tirar." data-falas="[&quot;Essa não sai.&quot;, &quot;Nem no código da página: o nome não está aqui.&quot;, &quot;É assim que eu trato o dado dos outros.&quot;]"></button>. <span class="fala" role="status"></span></p>
+<ul class="prod"><li><h3>Agente da frota Windows</h3><p>Acompanha cerca de 400 máquinas, roda comandos remotos e se atualiza sozinho.</p></li><li><h3>Retransmissão de vendas</h3><p>Acha o lote travado e o registro que falhou, e reenvia com segurança.</p></li><li><h3>Implantação de ERP</h3><p>Requisitos, homologação, virada em paralelo e treinamento, como Product Owner.</p></li></ul><ul class="resto"><li><b>Mapa dos serviços.</b> Liga unidades, setores, servidores e serviços, e a queda já aponta a causa.</li><li><b>Indicadores da separação.</b> Mostra o ritmo e a espera em cada etapa do centro de distribuição.</li><li><b>Vigia da replicação.</b> Lê as filas do SQL Server sem gravar no ERP e separa pico de travamento.</li><li><b>Chamados com imagem de câmera.</b> Busca a gravação e anexa ao chamado, tentando de novo quando a unidade está sem rede.</li><li><b>Copiloto de conteúdo.</b> Transforma áudio e print em post, e barra imagem que mostre senha, <span class="nq">e-mail</span> ou IP interno.</li><li><b>Privacidade e segurança web.</b> Programa de LGPD como DPO e testes do OWASP Top 10 com plano de correção.</li><li><b>Entrada de notas fiscais.</b> Recebe os arquivos por <span class="nq">e-mail</span>, recoloca na fila a nota travada e baixa só o que falta.</li><li><b>Acesso temporário ao banco.</b> Cria o acesso com prazo, corta na hora certa e pede aprovação fora do expediente.</li><li><b>Site com mapa das unidades.</b> Sete páginas, com busca por cidade e serviço, e nenhuma falha de contraste na auditoria automática.</li><li><b>Avisos do help desk de volta.</b> Encerrei 109 mil chamados antigos sem disparar um único <span class="nq">e-mail</span> e religuei os avisos.</li></ul>
 </section>
-
-<!-- ================= CONTATO ================= -->
-<section id="contato">
-  <div class="wrap">
-    <div class="contact rv">
-      <div class="p mono" style="color:var(--dim)"><b style="color:var(--gr)">gabriel@gavicode</b>:~$ <span data-i="p_cont">./contato</span></div>
-      <h2 style="margin-top:12px" data-i="h_cont">Tem um problema que <span class="g">se repete</span>?</h2>
-      <p data-i="l_cont">Remoto, em português ou inglês. Me conta a dor que eu te mostro o caminho.</p>
-      <div class="ctas" style="justify-content:center">
-        <a class="btn pri" href="https://www.linkedin.com/in/gabrielvsouza/" target="_blank" rel="noopener" data-i="b_li">Falar no LinkedIn ↗</a>
-        <a class="btn" href="https://github.com/gavicode" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-    </div>
-  </div>
+<section class="proj" id="projetos">
+<div class="cab"><h2 class="abre">14 ferramentas abertas</h2><p>Quase todas nasceram de um problema que se repetia no trabalho. Abra para ver o problema, a solução e a demonstração.</p></div>
+<div class="lista"><details class="ferr" name="ferr" id="p-sql" data-nome="GaviSQL"><summary><span class="nm">GaviSQL</span><span class="oq">Problemas reais de SQL Server, refeitos com dados inventados, com antes e depois.</span><span class="tc">T-SQL, SQL Server 2022, Índices, CI</span></summary>
+<div class="dentro"><div class="midia"><video controls muted playsinline loop preload="none" poster="assets/video/sql.webp" width="1280" height="720" aria-label="GaviSQL: Vídeo de demonstração, sem som"><source src="assets/video/sql.mp4" type="video/mp4"></video></div><div class="hist"><p><b>Problema</b> Relatório que estoura o tempo, importação que duplica linha, item contado duas vezes.</p><p><b>Solução</b> Cada problema tem a consulta antiga, a nova e o motivo da troca.</p><p><b>Resultado</b> Os scripts rodam num SQL Server 2022 de verdade a cada mudança, e os testes conferem o resultado.</p><p><b>Para quem</b> Quem tem relatório ou painel lento por causa do banco de dados.</p><p><a class="bt" href="https://github.com/gavicode/GaviSQL" target="_blank" rel="noopener">Abrir no GitHub</a></p></div></div></details><details class="ferr" name="ferr" id="p-pii" data-nome="GaviMask"><summary><span class="nm">GaviMask</span><span class="oq">Acha CPF, cartão, senha e chave em logs e prints antes de você compartilhar.</span><span class="tc">Python, OCR, Regex, LGPD</span></summary>
+<div class="dentro"><div class="midia"><video controls muted playsinline loop preload="none" poster="assets/video/pii.webp" width="1280" height="720" aria-label="GaviMask: Vídeo de demonstração, sem som"><source src="assets/video/pii.mp4" type="video/mp4"></video></div><div class="hist"><p><b>Problema</b> Dados pessoais vazam em prints e logs anexados a chamados e conversas.</p><p><b>Solução</b> No texto, encontra e cobre. No print, lê a imagem e avisa o que precisa ser escondido.</p><p><b>Resultado</b> O log sai com os dados cobertos, e o print com aviso não é enviado sem querer.</p><p><b>Para quem</b> Equipes de suporte, desenvolvimento e compliance que trocam prints e logs.</p><p><a class="bt" href="https://github.com/gavicode/GaviMask" target="_blank" rel="noopener">Abrir no GitHub</a></p></div></div></details><details class="ferr" name="ferr" id="p-mcp" data-nome="GaviShield AI"><summary><span class="nm">GaviShield AI</span><span class="oq">Protege agentes de IA contra ferramentas que mudam de código às escondidas.</span><span class="tc">Python, MCP, SHA-256, IA</span></summary>
+<div class="dentro"><div class="midia"><img src="assets/covers/mcp.webp" alt="" width="1100" height="550" loading="lazy"></div><div class="hist"><p><b>Problema</b> Uma ferramenta de IA aprovada hoje pode trocar o próprio código amanhã (ataque rug-pull).</p><p><b>Solução</b> Examina as ferramentas e guarda a impressão digital (SHA-256) de cada uma, para comparar depois.</p><p><b>Resultado</b> Se algo mudar sem aviso, a conferência acusa antes de você usar.</p><p><b>Para quem</b> Empresas que usam agentes de IA conectados a ferramentas externas (MCP).</p><p><a class="bt" href="https://github.com/gavicode/GaviShield-AI" target="_blank" rel="noopener">Abrir no GitHub</a></p></div></div></details><details class="ferr" name="ferr" id="p-otimizapc" data-nome="GaviClean"><summary><span class="nm">GaviClean</span><span class="oq">Limpa e otimiza o Windows com segurança: mostra tudo antes de apagar.</span><span class="tc">C#, .NET 8, WPF, Windows</span></summary>
+<div class="dentro"><div class="midia"><video controls muted playsinline loop preload="none" poster="assets/video/otimizapc.webp" width="1280" height="720" aria-label="GaviClean: Vídeo de demonstração, sem som"><source src="assets/video/otimizapc.mp4" type="video/mp4"></video></div><div class="hist"><p><b>Problema</b> Programas de limpeza apagam no escuro e às vezes quebram o Windows.</p><p><b>Solução</b> Aplicativo que mostra o que vai sair, acha arquivos duplicados e cria um ponto de restauração com um clique.</p><p><b>Resultado</b> Você vê tudo antes de apagar.</p><p><b>Para quem</b> Quem precisa liberar espaço e acelerar o PC sem medo de quebrar o sistema.</p><p><a class="bt" href="https://github.com/gavicode/GaviClean" target="_blank" rel="noopener">Abrir no GitHub</a></p></div></div></details><details class="ferr" name="ferr" id="p-nfe" data-nome="GaviNota"><summary><span class="nm">GaviNota</span><span class="oq">Lê, confere e organiza notas fiscais por mês, e aponta quais estão faltando.</span><span class="tc">Python, NF-e, XML, Automação</span></summary>
+<div class="dentro"><div class="midia"><video controls muted playsinline loop preload="none" poster="assets/video/nfe.webp" width="1280" height="720" aria-label="GaviNota: Vídeo de demonstração, sem som"><source src="assets/video/nfe.mp4" type="video/mp4"></video></div><div class="hist"><p><b>Problema</b> Notas fiscais (NF-e) digitadas à mão: processo lento, caro e cheio de erro.</p><p><b>Solução</b> Lê o XML, confere a chave, separa por mês e compara a pasta com a lista do que deveria estar lá.</p><p><b>Resultado</b> A equipe olha só o que falta ou não confere.</p><p><b>Para quem</b> Financeiro, fiscal e compras que recebem muitas notas por mês.</p><p><a class="bt" href="https://github.com/gavicode/GaviNota" target="_blank" rel="noopener">Abrir no GitHub</a></p></div></div></details><details class="ferr" name="ferr" id="p-queue" data-nome="GaviWatch"><summary><span class="nm">GaviWatch</span><span class="oq">Vigia as filas dos sistemas e só avisa quando algo realmente travou.</span><span class="tc">TypeScript, Node, Observabilidade</span></summary>
+<div class="dentro"><div class="midia"><video controls muted playsinline loop preload="none" poster="assets/video/queue.webp" width="1280" height="720" aria-label="GaviWatch: Vídeo de demonstração, sem som"><source src="assets/video/queue.mp4" type="video/mp4"></video></div><div class="hist"><p><b>Problema</b> O alerta de fila dispara em todo pico normal e a equipe para de confiar nele.</p><p><b>Solução</b> Monitor que diferencia fila cheia mas andando de fila parada.</p><p><b>Resultado</b> O alerta volta a significar problema real.</p><p><b>Para quem</b> Times de operação e TI cansados de alerta que toca à toa.</p><p><a class="bt" href="https://github.com/gavicode/GaviWatch" target="_blank" rel="noopener">Abrir no GitHub</a></p></div></div></details><details class="ferr" name="ferr" id="p-ops" data-nome="GaviOps"><summary><span class="nm">GaviOps</span><span class="oq">Manual de operação de infraestrutura: scripts prontos e casos reais de troubleshooting, anonimizados.</span><span class="tc">PowerShell, Bash, Docker, Windows Server</span></summary>
+<div class="dentro"><div class="midia"><video controls muted playsinline loop preload="none" poster="assets/video/ops.webp" width="1280" height="720" aria-label="GaviOps: Vídeo de demonstração, sem som"><source src="assets/video/ops.mp4" type="video/mp4"></video></div><div class="hist"><p><b>Problema</b> Os mesmos problemas de Windows, Active Directory, Linux e Docker voltavam e alguém sempre investigava do zero.</p><p><b>Solução</b> Playbook com scripts Windows/Linux sanitizados e casos reais: sintoma, causa raiz e correção.</p><p><b>Resultado</b> Diagnóstico mais rápido e conhecimento que não some quando alguém sai da equipe.</p><p><b>Para quem</b> Times de TI e infraestrutura que não querem investigar do zero o que já foi resolvido.</p><p><a class="bt" href="https://github.com/gavicode/GaviOps" target="_blank" rel="noopener">Abrir no GitHub</a></p></div></div></details><details class="ferr" name="ferr" id="p-triage" data-nome="GaviHunt"><summary><span class="nm">GaviHunt</span><span class="oq">Lê os logs do Windows e aponta sinais de ataque, sem alterar nada.</span><span class="tc">Python, Windows, MITRE ATT&amp;CK</span></summary>
+<div class="dentro"><div class="midia"><img src="assets/covers/triage.webp" alt="" width="1100" height="550" loading="lazy"></div><div class="hist"><p><b>Problema</b> Logs do Windows são enormes; achar o sinal de ataque leva horas.</p><p><b>Solução</b> Triagem só leitura, mapeada na matriz MITRE ATT&amp;CK.</p><p><b>Resultado</b> O que importa aparece primeiro, com a técnica de ataque nomeada.</p><p><b>Para quem</b> Times de segurança e TI investigando um incidente.</p><p><a class="bt" href="https://github.com/gavicode/GaviHunt" target="_blank" rel="noopener">Abrir no GitHub</a></p></div></div></details><details class="ferr" name="ferr" id="p-ad" data-nome="GaviAccess"><summary><span class="nm">GaviAccess</span><span class="oq">Mostra quem tem acesso demais na rede da empresa (Active Directory).</span><span class="tc">PowerShell, Active Directory</span></summary>
+<div class="dentro"><div class="midia"><video controls muted playsinline loop preload="none" poster="assets/video/ad.webp" width="1280" height="720" aria-label="GaviAccess: Vídeo de demonstração, sem som"><source src="assets/video/ad.mp4" type="video/mp4"></video></div><div class="hist"><p><b>Problema</b> Contas esquecidas e grupos de administrador crescem sem ninguém ver.</p><p><b>Solução</b> Script que audita contas obsoletas e grupos privilegiados.</p><p><b>Resultado</b> Relatório claro do que precisa ser revisto.</p><p><b>Para quem</b> TI e auditoria que revisam acessos periodicamente.</p><p><a class="bt" href="https://github.com/gavicode/GaviAccess" target="_blank" rel="noopener">Abrir no GitHub</a></p></div></div></details><details class="ferr" name="ferr" id="p-ropa" data-nome="GaviLGPD"><summary><span class="nm">GaviLGPD</span><span class="oq">Inventário dos dados pessoais da empresa, organizado e versionado.</span><span class="tc">Python, YAML, LGPD/GDPR</span></summary>
+<div class="dentro"><div class="midia"><video controls muted playsinline loop preload="none" poster="assets/video/ropa.webp" width="1280" height="720" aria-label="GaviLGPD: Vídeo de demonstração, sem som"><source src="assets/video/ropa.mp4" type="video/mp4"></video></div><div class="hist"><p><b>Problema</b> O registro de tratamento de dados (RoPA) vive em planilhas soltas.</p><p><b>Solução</b> Inventário em YAML versionado, com bases legais e rascunho de RIPD.</p><p><b>Resultado</b> O registro fica num lugar só, com histórico de cada mudança.</p><p><b>Para quem</b> DPOs e empresas que precisam provar conformidade com a LGPD.</p><p><a class="bt" href="https://github.com/gavicode/GaviLGPD" target="_blank" rel="noopener">Abrir no GitHub</a></p></div></div></details><details class="ferr" name="ferr" id="p-ibs" data-nome="GaviTax"><summary><span class="nm">GaviTax</span><span class="oq">Confere os novos impostos da reforma tributária (IBS/CBS) nas notas fiscais.</span><span class="tc">Python, NF-e, Reforma tributária</span></summary>
+<div class="dentro"><div class="midia"><video controls muted playsinline loop preload="none" poster="assets/video/ibs.webp" width="1280" height="720" aria-label="GaviTax: Vídeo de demonstração, sem som"><source src="assets/video/ibs.mp4" type="video/mp4"></video></div><div class="hist"><p><b>Problema</b> A reforma tributária muda o cálculo e ninguém quer descobrir o erro na multa.</p><p><b>Solução</b> Auditor que lê XMLs de NF-e, CT-e e NFS-e e confere IBS/CBS.</p><p><b>Resultado</b> Divergências apontadas antes de virarem problema.</p><p><b>Para quem</b> Contadores e áreas fiscais se preparando para a reforma.</p><p><a class="bt" href="https://github.com/gavicode/GaviTax" target="_blank" rel="noopener">Abrir no GitHub</a></p></div></div></details><details class="ferr" name="ferr" id="p-odata" data-nome="GaviSync"><summary><span class="nm">GaviSync</span><span class="oq">Copia entre sistemas só o que mudou, em vez de tudo de novo.</span><span class="tc">Python, OData, MySQL, PostgreSQL</span></summary>
+<div class="dentro"><div class="midia"><video controls muted playsinline loop preload="none" poster="assets/video/odata.webp" width="1280" height="720" aria-label="GaviSync: Vídeo de demonstração, sem som"><source src="assets/video/odata.mp4" type="video/mp4"></video></div><div class="hist"><p><b>Problema</b> Sincronizar tudo a cada vez é lento e pesa no sistema de origem.</p><p><b>Solução</b> Sincronização incremental (delta) de OData para MySQL, PostgreSQL ou SQLite.</p><p><b>Resultado</b> Dados atualizados com uma fração da carga.</p><p><b>Para quem</b> Empresas que integram ERP com banco de dados ou BI.</p><p><a class="bt" href="https://github.com/gavicode/GaviSync" target="_blank" rel="noopener">Abrir no GitHub</a></p></div></div></details><details class="ferr" name="ferr" id="p-mail" data-nome="GaviMail"><summary><span class="nm">GaviMail</span><span class="oq">Migra <span class="nq">e-mails</span> e contatos entre Thunderbird e Outlook, nos dois sentidos.</span><span class="tc">Python, E-mail</span></summary>
+<div class="dentro"><div class="midia"><video controls muted playsinline loop preload="none" poster="assets/video/mail.webp" width="1280" height="720" aria-label="GaviMail: Vídeo de demonstração, sem som"><source src="assets/video/mail.mp4" type="video/mp4"></video></div><div class="hist"><p><b>Problema</b> Trocar de programa de <span class="nq">e-mail</span> significa perder histórico ou fazer tudo à mão.</p><p><b>Solução</b> Ferramenta que converte caixas e contatos nos dois sentidos.</p><p><b>Resultado</b> Mantém pastas, datas, remetentes e anexos.</p><p><b>Para quem</b> TI que troca o cliente de <span class="nq">e-mail</span> de uma equipe.</p><p><a class="bt" href="https://github.com/gavicode/GaviMail" target="_blank" rel="noopener">Abrir no GitHub</a></p></div></div></details><details class="ferr" name="ferr" id="p-cnpj" data-nome="GaviCNPJ"><summary><span class="nm">GaviCNPJ</span><span class="oq">Prepara sistemas para o CNPJ com letras, novidade de 2026.</span><span class="tc">TypeScript, Sem dependências</span></summary>
+<div class="dentro sem"><div class="hist"><p><b>Problema</b> Sistemas antigos só aceitam CNPJ com números e vão quebrar.</p><p><b>Solução</b> Biblioteca que valida, gera, formata e encontra no código onde o CNPJ é usado.</p><p><b>Resultado</b> Migração planejada, sem susto em produção.</p><p><b>Para quem</b> Desenvolvedores de ERP, e-commerce e cadastros.</p><p><a class="bt" href="https://github.com/gavicode/GaviCNPJ" target="_blank" rel="noopener">Abrir no GitHub</a></p></div></div></details></div>
 </section>
-<footer><span style="color:var(--gr)">gabriel@gavicode</span>:~$ exit · © Gabriel Souza · GaviCode · <span data-i="foot">feito à mão, sem framework</span></footer>
-
-<aside class="buddy" id="buddy" aria-hidden="true">
-  <div class="buddy-bubble"><span class="buddy-ps1">$</span> <span id="buddy-cmd">whoami</span><span class="buddy-caret"></span></div>
-  <div class="buddy-frame">
-    <div class="buddy-bar"><span></span><span></span><span></span><em>gabriel.exe</em></div>
-    <div class="sprite sprite-buddy"></div>
-    <div class="buddy-status" id="buddy-status">dando oi</div>
-  </div>
-</aside>
-<!-- modal do projeto -->
-<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
-<!-- paleta -->
-<div class="pal" id="pal"><div class="pbox"><input id="pq" data-it="pq" placeholder="ir para… (projeto, seção, rede)"><ul id="pl"></ul></div></div>
-
-<script src="data.js"></script>
-<script>
-"use strict";
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const LANGS=["pt","en"];
-let lang=(()=>{const q=new URLSearchParams(location.search).get("lang");if(LANGS.includes(q))return q;
-  try{const s=localStorage.getItem("gv-lang");if(LANGS.includes(s))return s}catch(e){}
-  return /^pt/i.test(navigator.language||"")?"pt":"en"})();
-const T=o=>typeof o==="string"?o:(o&&(o[lang]||o.pt))||"";
-const tr=(pt,en)=>lang==="pt"?pt:en;
-/* inglês escrito pra quem lê em inglês; o português fica no próprio HTML */
-const EN={
- tagl:"automation · infrastructure · data · security",skip:"skip ▸",
- n_sobre:"./about",n_proj:"./projects",n_prod:"./production",n_ativ:"./activity",n_cont:"./contact",
- pill:"open to remote projects",role:"IT Automation · DevOps · Security &amp; Privacy (DPO)",cta:"▸ See projects",
- s1:"open-source tools",s2:"machines monitored",s3:"sites in production",s4:"faster SQL",
- hint:"drag to spin the network · every dot is a project",
- follow:"Follow @GaviCode",follow_p:"IT from the trenches: automation, security and the stuff that only breaks in production.",
- p_sobre:"cat about.md",h_sobre:'From the problem to <span class="g">proof that it works</span>.',
- a1:"I'm Gabriel, the IT guy. Almost everything I build started as a problem that kept coming back at work: <b>queues that stalled without a word, invoices typed in by hand, database access nobody remembered to revoke.</b>",
- a2:"I write the tool, run it in production and show the before and after. When it's useful to someone else, I open-source it.",
- a3:"B.Sc. in Computer Science, postgrad in Information Security, MBA in Process Management, cybersecurity specialization at UTFPR, and a volunteer on the APDADOS Security Committee since 2021.",
- p_proj:"ls ~/projects",h_proj:'Tools <span class="g">you can actually use</span>.',l_proj:"Each one came out of a real headache. Click one to see the problem, the fix and the result.",
- p_prod:"cat production.map",h_prod:'What runs <span class="g">around the clock</span>.',l_prod:"Closed source, names and data stripped out. This is how the pieces talk to each other.",
- h_stack:'What I <span class="g">work with</span>.',
- h_ativ:'Live <span class="g">activity</span>.',l_ativ:"Real numbers from GitHub, refreshed every day.",
- p_cont:"./contact",h_cont:'Got a problem that <span class="g">keeps coming back</span>?',l_cont:"Remote, in English or Portuguese. Tell me what hurts and I'll show you a way out.",
- b_li:"Talk on LinkedIn ↗",b_port:"Current portfolio ↗",foot:"handmade, no framework"};
-const EN_ATTR={kbtn:["title","Open the command palette"],globe:["aria-label","Neural network of my projects"],
- cmd:["placeholder","type help and hit Enter"],pq:["placeholder","go to… (project, section, social)"]};
-const IMG={top:l=>`https://raw.githubusercontent.com/gavicode/gavicode/output/${l==="pt"?"top-pt":"top"}.svg`,infra:l=>`assets/${l}/infra.svg`,stack:l=>`assets/${l}/stack.svg`,
- stats:l=>`https://raw.githubusercontent.com/gavicode/gavicode/output/${l==="pt"?"stats-pt":"stats"}.svg`,
- contrib:l=>`https://raw.githubusercontent.com/gavicode/gavicode/output/contrib-dark${l==="pt"?"-pt":""}.svg`};
-const IMG_ALT={top:["gavicode-top: meu GitHub num monitor estilo htop, com automação, segurança e dados","gavicode-top: my GitHub as an htop-style monitor, split into automation, security and data"],infra:["Mapa da infraestrutura em produção","Map of the infrastructure in production"],stack:["Pilha de tecnologias","Tech stack"],
- stats:["Estatísticas do GitHub","GitHub stats"],contrib:["Gráfico de contribuições animado","Animated contribution graph"]};
-const PT_TXT={},PT_ATTR={};
-document.querySelectorAll("[data-i]").forEach(el=>PT_TXT[el.dataset.i]=el.innerHTML);
-document.querySelectorAll("[data-it]").forEach(el=>{const[a]=EN_ATTR[el.dataset.it];PT_ATTR[el.dataset.it]=el.getAttribute(a)});
-function paintStatic(){
-  document.documentElement.lang=lang==="pt"?"pt-BR":"en";
-  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;el.innerHTML=lang==="pt"?PT_TXT[k]:(EN[k]??PT_TXT[k])});
-  document.querySelectorAll("[data-it]").forEach(el=>{const k=el.dataset.it,[a,en]=EN_ATTR[k];el.setAttribute(a,lang==="pt"?PT_ATTR[k]:en)});
-  document.querySelectorAll("[data-img]").forEach(el=>{const k=el.dataset.img;el.src=IMG[k](lang);el.alt=IMG_ALT[k][lang==="pt"?0:1]});
-  document.querySelectorAll("#lang span").forEach(s=>s.classList.toggle("on",s.dataset.l===lang));
-  document.querySelectorAll(".links a").forEach(a=>a.dataset.label=a.textContent);
-  document.title=lang==="pt"?"Gabriel Souza · GaviCode":"Gabriel Souza · GaviCode — IT automation & security"}
-paintStatic();
-const dom=id=>DOMS.find(d=>d.id===id);
-const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const ASSET="assets/";
-const SOC=[["youtube","https://www.youtube.com/@gavicode","YouTube"],["tiktok","https://www.tiktok.com/@gavicode","TikTok"],
- ["instagram","https://www.instagram.com/gavicode/","Instagram"],["threads","https://www.threads.com/@gavicode","Threads"],
- ["x","https://x.com/gavicode","X"],["facebook","https://www.facebook.com/gavicode","Facebook"],
- ["substack","https://gavicode.substack.com","Substack"],["linkedin","https://www.linkedin.com/in/gabrielvsouza/","LinkedIn"]];
-
-
-/* ---------- letras: decifrar (símbolos aleatórios viram o texto) ---------- */
-const GL="ΣΔ#@01<>/*λ_{}[]$%".split("");
-function typeOn(el,text,ms){return new Promise(res=>{
-  if(RM||!el){if(el)el.textContent=text;res();return}
-  const steps=Math.max(8,Math.round(ms/38));let f=0;
-  const id=setInterval(()=>{f++;const n=f/steps*text.length;let s="";
-    for(let i=0;i<text.length;i++){if(i<n)s+=text[i];else if(i<n+3)s+=text[i]===" "?" ":GL[(Math.random()*GL.length)|0]}
-    el.textContent=s;if(f>=steps){clearInterval(id);el.textContent=text;res()}},38)})}
-function decodeEl(el,ms){const nodes=[];const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;
-  while(n=w.nextNode())if(n.nodeValue.trim())nodes.push(n);
-  nodes.forEach(t=>{const txt=t.nodeValue;const span=document.createElement("span");span.textContent=txt;t.replaceWith(span);
-    typeOn(span,txt,ms||Math.min(900,txt.length*40)).then(()=>span.replaceWith(document.createTextNode(txt)))})}
-
-/* ---------- abertura: digitação e chips ---------- */
-const ROLES_L={pt:["> automatizo o que quebra duas vezes","> de olho em ~400 máquinas, 24/7","> ferramentas abertas pra quem quiser","> privacidade desde o projeto · LGPD"],
- en:["> automating what breaks twice","> watching ~400 machines, 24/7","> shipping open-source tools","> privacy by design · LGPD / GDPR"]};
-function typer(){let r=0,i=0,del=false;const el=$("#type");
-  (function tick(){const RL=ROLES_L[lang];r%=RL.length;const s=RL[r];i=Math.min(i,s.length);el.textContent=s.slice(0,i);
-    if(!del&&i<s.length){i++;setTimeout(tick,45)}else if(!del){del=true;setTimeout(tick,1800)}
-    else if(i>0){i--;setTimeout(tick,18)}else{del=false;r=(r+1)%ROLES_L[lang].length;setTimeout(tick,300)}})();}
-const CH=[["Python","#60a5fa"],["TypeScript","#3b82f6"],["C# / .NET","#a78bfa"],["SQL Server","#f87171"],["PowerShell","#38bdf8"],["Docker","#22d3ee"],["Active Directory","#818cf8"],["LGPD / GDPR","#34d399"],["MITRE ATT&CK","#f43f5e"]];
-$("#chips").innerHTML=CH.map((c,i)=>`<span class="chip" style="--c:${c[1]};--i:${i}"><i></i>${c[0]}</span>`).join("");
-
-/* ---------- números subindo ---------- */
-function countUp(el){const n=+el.dataset.n,p=el.dataset.p||"",s=el.dataset.s||"";const t0=performance.now();
-  (function f(t){const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=p+Math.round(n*e)+s;if(k<1)requestAnimationFrame(f)})(t0)}
-
-/* ---------- redes ---------- */
-$("#icons").innerHTML=SOC.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener" title="${s[2]}"><img src="assets/social/${s[0]}.svg" alt="${s[2]}"></a>`).join("");
-(function(){const f=$("#follow"),cs=["#FF0000","#FE2C55","#25F4EE","#D62976","#FA7E1E","#0866FF","#FF6719","#0A66C2"];
-  for(let i=0;i<22;i++){const b=document.createElement("span");b.className="bub";b.style.left=Math.random()*100+"%";b.style.background=cs[i%cs.length];
-    b.style.animationDuration=5+Math.random()*5+"s";b.style.animationDelay=-Math.random()*8+"s";b.style.width=b.style.height=4+Math.random()*6+"px";f.appendChild(b)}})();
-
-/* ---------- globo 3D (canvas, sem biblioteca) ---------- */
-(function globe(){
-  const cv=$("#globe"),ctx=cv.getContext("2d");let W,H,R,dpr;
-  function size(){dpr=Math.min(devicePixelRatio||1,1.5);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);R=Math.min(W,H)*.40}
-  size();addEventListener("resize",size);
-  const N=170,pts=[];const ga=Math.PI*(3-Math.sqrt(5));
-  for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=ga*i;
-    const d=DOMS[Math.floor(i/N*DOMS.length*3)%DOMS.length];pts.push({x:Math.cos(th)*r,y,z:Math.sin(th)*r,c:d.c,big:i%12===0})}
-  const E=[];for(let i=0;i<N;i++){const a=pts[i];const ds=pts.map((b,j)=>[j,(a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2]).sort((p,q)=>p[1]-q[1]);
-    for(let k=1;k<=3;k++){const j=ds[k][0];if(i<j)E.push([i,j])}}
-  const pulses=[];let ry=0,rx=-.25,vy=.0025,drag=null,mx=0,my=0;
-  cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,ry,rx};cv.setPointerCapture(e.pointerId)});
-  cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;
-    if(drag){ry=drag.ry+(e.clientX-drag.x)*.008;rx=Math.max(-1.2,Math.min(1.2,drag.rx+(e.clientY-drag.y)*.008))}});
-  cv.addEventListener("pointerup",()=>drag=null);
-  function proj(p){const cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx+my*.3),sx=Math.sin(rx+my*.3);
-    let x=p.x*cy-p.z*sy,z=p.x*sy+p.z*cy;let y=p.y*cx-z*sx;z=p.y*sx+z*cx;const s=2.6/(2.6+z);
-    return{x:W/2+x*R*s+mx*14,y:H/2+y*R*s,z,s}}
-  function frame(){ctx.clearRect(0,0,W,H);if(!drag&&!RM)ry+=vy;
-    const P=pts.map(proj);
-    ctx.lineWidth=1;
-    for(const[i,j]of E){const a=P[i],b=P[j];const o=Math.max(0,(.6-(a.z+b.z)/2))*.35;if(o<=0)continue;
-      ctx.strokeStyle=hexA(pts[i].c,o);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
-    if(!RM&&Math.random()<.18&&pulses.length<26){const e=E[Math.random()*E.length|0];pulses.push({e,t:0,sp:.012+Math.random()*.02})}
-    for(let k=pulses.length-1;k>=0;k--){const p=pulses[k];p.t+=p.sp;if(p.t>=1){pulses.splice(k,1);continue}
-      const a=P[p.e[0]],b=P[p.e[1]];if((a.z+b.z)/2>.3)continue;const x=a.x+(b.x-a.x)*p.t,y=a.y+(b.y-a.y)*p.t;
-      const c=pts[p.e[0]].c;ctx.fillStyle=hexA(c,.22);ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill();
-      ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,2.4,0,7);ctx.fill()}
-    const order=P.map((p,i)=>[p.z,i]).sort((a,b)=>b[0]-a[0]);
-    for(const[,i]of order){const p=P[i],o=Math.max(.12,(1-p.z)/2);const r=(pts[i].big?3.4:1.8)*p.s;
-      if(pts[i].big){ctx.fillStyle=hexA(pts[i].c,o*.25);ctx.beginPath();ctx.arc(p.x,p.y,r*3,0,7);ctx.fill()}
-      ctx.fillStyle=hexA(pts[i].c,o);ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill()}
-    raf=0;if(visible&&!document.hidden)raf=requestAnimationFrame(frame)}
-  let raf=0,visible=true;
-  function wake(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(frame)}
-  new IntersectionObserver(es=>{visible=es[0].isIntersecting;wake()}).observe(cv);
-  document.addEventListener("visibilitychange",wake);
-  function hexA(h,a){const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a.toFixed(3)})`}
-  wake();
-})();
-
-/* ---------- projetos ---------- */
-let filt="all";
-function renderFilters(){const all=[{id:"all",c:"#a5b4fc",n:{pt:"Todos",en:"All"}}].concat(DOMS);
-  $("#filters").innerHTML=all.map(d=>{const n=d.id==="all"?PROJ.length:PROJ.filter(p=>p.d===d.id).length;
-    return`<button data-f="${d.id}" style="--c:${d.c}" class="${filt===d.id?"on":""}"><i></i>${T(d.n)} <span style="opacity:.6">${n}</span></button>`}).join("");
-  $$("#filters button").forEach(b=>b.onclick=()=>{filt=b.dataset.f;renderFilters();renderGrid()})}
-function renderGrid(){const list=PROJ.filter(p=>filt==="all"||p.d===filt).sort((a,b)=>(b.feat||0)-(a.feat||0));
-  $("#grid").innerHTML=list.map(p=>{const d=dom(p.d);
-    const media=p.cover?`<img src="${ASSET}covers/${p.cover}.webp" alt="" loading="lazy">${p.video?`<video muted loop playsinline preload="none" data-src="${ASSET}video/${p.video}.mp4"></video>`:""}`:`<div class="ph">${p.name}</div>`;
-    return`<article class="card rv in" style="--c:${d.c}" data-id="${p.id}">
-      <div class="media">${media}<span class="dom"><i></i>${T(d.n)}</span></div>
-      <div class="body"><h3>${p.name}<small>${p.repo}</small></h3>
-      <div class="met">${T(p.m&&p.m.v)}<span>${T(p.m&&p.m.l)}</span></div>
-      <p>${T(p.what)}</p><div class="tech">${(p.tech||[]).map(t=>`<span>${t}</span>`).join("")}</div></div></article>`}).join("");
-  $$(".card").forEach(c=>{const v=c.querySelector("video");
-    c.addEventListener("mouseenter",()=>{if(v&&!RM){if(!v.src)v.src=v.dataset.src;v.play().then(()=>c.classList.add("playing")).catch(()=>{})}});
-    c.addEventListener("mouseleave",()=>{if(v){v.pause();c.classList.remove("playing")}c.style.transform=""});
-    c.addEventListener("mousemove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-      c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%");
-      if(!RM)c.style.transform=`perspective(900px) rotateX(${(.5-y)*7}deg) rotateY(${(x-.5)*7}deg) translateY(-4px)`});
-    c.onclick=()=>openProj(c.dataset.id)})}
-function openProj(id){const p=PROJ.find(x=>x.id===id);if(!p)return;const d=dom(p.d);
-  const media=p.video?`<video src="${ASSET}video/${p.video}.mp4" autoplay muted loop playsinline controls></video>`:p.cover?`<img src="${ASSET}covers/${p.cover}.webp" alt="">`:"";
-  $("#mbox").style.setProperty("--c",d.c);$("#modal").style.setProperty("--c",d.c);
-  $("#mbox").innerHTML=`<div class="media">${media}<button class="mx" id="mx" aria-label="${tr("Fechar","Close")}">×</button></div>
-   <div class="in"><span class="card" style="display:none"></span>
-   <div class="mono" style="color:${d.c};font-size:13px">${T(d.n)} · ${p.repo}</div><h3>${p.name}</h3><div class="what">${T(p.what)}</div>
-   <div class="psr"><div><b>${tr("Problema","Problem")}</b>${T(p.p)}</div><div><b>${tr("Solução","The fix")}</b>${T(p.s)}</div><div><b>${tr("Resultado","Result")}</b>${T(p.r)}</div></div>
-   <div class="mfoot"><a class="btn pri" href="https://github.com/gavicode/${p.repo}" target="_blank" rel="noopener">${tr("Abrir no GitHub ↗","Open on GitHub ↗")}</a>
-   <span class="mono" style="color:var(--mut);font-size:13px">${tr("Para quem","Who it's for")}: ${T(p.who)}</span></div></div>`;
-  $("#modal").classList.add("on");document.body.classList.add("modal-open");$("#mx").onclick=closeProj;history.replaceState(null,"","#p="+id)}
-function closeProj(){$("#modal").classList.remove("on");document.body.classList.remove("modal-open");$("#mbox").innerHTML="";history.replaceState(null,"","#projetos")}
-$("#modal").onclick=e=>{if(e.target.id==="modal")closeProj()};
-renderFilters();renderGrid();
-
-/* ---------- terminal ---------- */
-const out=$("#out");
-function say(h){out.insertAdjacentHTML("beforeend",h+"\n");out.scrollTop=out.scrollHeight}
-const ALIAS={projects:"projetos",social:"redes",contact:"contato",open:"abrir"};
-const CMDS={
- help:()=>tr(`<span class="k">comandos:</span> whoami · projetos · abrir &lt;nome&gt; · stack · redes · contato · lang en · clear`,
-   `<span class="k">commands:</span> whoami · projects · open &lt;name&gt; · stack · social · contact · lang pt · clear`),
- whoami:()=>`<span class="c">Gabriel Souza</span> (@GaviCode)\n`+tr(`Automação de TI · DevOps · DPO (LGPD/GDPR) · PO\n<span class="m">~400 máquinas · ~80 unidades · ${PROJ.length} projetos abertos</span>`,
-   `IT automation · DevOps · DPO (LGPD/GDPR) · PO\n<span class="m">~400 machines · ~80 sites · ${PROJ.length} open projects</span>`),
- projetos:()=>PROJ.map(p=>`<span class="k">${p.name.padEnd(14)}</span> ${T(p.what).slice(0,58)}…`).join("\n")+`\n<span class="m">${tr("dica: abrir gavisql","tip: open gavisql")}</span>`,
- stack:()=>tr(`linguagens  Python · TypeScript · C# · PowerShell · Bash\ndados       SQL Server · PostgreSQL · MySQL · SQLite\ninfra       Windows Server · AD · Linux · Docker · Nginx\nsegurança   LGPD · GDPR · OWASP · MITRE ATT&CK · DFIR`,
-   `languages   Python · TypeScript · C# · PowerShell · Bash\ndata        SQL Server · PostgreSQL · MySQL · SQLite\ninfra       Windows Server · AD · Linux · Docker · Nginx\nsecurity    LGPD · GDPR · OWASP · MITRE ATT&CK · DFIR`),
- redes:()=>SOC.map(s=>`<span class="k">${s[2].padEnd(10)}</span> ${s[1]}`).join("\n"),
- contato:()=>`LinkedIn  https://www.linkedin.com/in/gabrielvsouza/\nGitHub    https://github.com/gavicode`,
- clear:()=>{out.innerHTML="";return null}};
-function run(raw){const v=raw.trim();if(!v)return;say(`<span class="c">$</span> ${v.replace(/</g,"&lt;")}`);
-  let [c,...a]=v.toLowerCase().split(/\s+/);c=ALIAS[c]||c;
-  if(c==="lang"){const l=a[0];if(LANGS.includes(l)){setLang(l);say(tr("idioma: português","language: English"))}else say(`<span class="m">lang pt · lang en</span>`);return}
-  if(c==="abrir"){const q=a.join(" ");const p=PROJ.find(x=>x.name.toLowerCase()===q||x.id===q||x.repo===q);
-    if(p){say(`${tr("abrindo","opening")} <span class="k">${p.name}</span>…`);openProj(p.id)}else say(`<span class="m">${tr(`não achei "${q}". tente: projetos`,`couldn't find "${q}". try: projects`)}</span>`);return}
-  if(CMDS[c]){const r=CMDS[c]();if(r)say(r)}else say(`<span class="m">${tr(`comando não encontrado: ${c}. digite help`,`command not found: ${c}. type help`)}</span>`)}
-$("#cmd").addEventListener("keydown",e=>{if(e.key==="Enter"){run(e.target.value);e.target.value=""}});
-function quickKeys(){$("#qk").innerHTML=(lang==="pt"?["whoami","projetos","stack","redes","abrir gavisql","help"]:["whoami","projects","stack","social","open gavisql","help"]).map(c=>`<button>${c}</button>`).join("");
-  $$("#qk button").forEach(b=>b.onclick=()=>run(b.textContent))}
-quickKeys();
-say(`<span class="m">GaviCode shell v3 · ${tr("digite help","type help")}</span>`);
-
-/* ---------- companheiro: muda de pose e de comando a cada seção ---------- */
-const BUDDY_L={pt:{top:["smile","whoami","dando oi"],sobre:["glint","cat sobre.md","lendo o resumo"],projetos:["typing","ls -la ~/projetos","subindo código"],
-  producao:["typing","tail -f producao.log","vigiando a rede"],stack:["glint","stack --all","listando skills"],
-  atividade:["typing","git log --since=1y","commitando"],contato:["smile","./contato.sh","esperando você"]},
- en:{top:["smile","whoami","saying hi"],sobre:["glint","cat about.md","reading the bio"],projetos:["typing","ls -la ~/projects","shipping code"],
-  producao:["typing","tail -f production.log","watching the network"],stack:["glint","stack --all","listing skills"],
-  atividade:["typing","git log --since=1y","committing"],contato:["smile","./contact.sh","waiting for you"]}};
-document.documentElement.setAttribute("data-buddy","smile");
-function setBuddy(id){const B=BUDDY_L[lang],b=B[id]||B.top;document.documentElement.setAttribute("data-buddy",b[0]);
-  const c=$("#buddy-cmd");if(c.textContent!==b[1]){c.textContent=b[1];const box=$("#buddy");if(!RM){box.classList.remove("is-new");void box.offsetWidth;box.classList.add("is-new")}}
-  $("#buddy-status").textContent=b[2]}
-const buddySecs=$$("section[id]");let buddyCur="",buddyTick=0;
-function buddyScan(){buddyTick=0;const mid=innerHeight*.5;let id="top";
-  for(const s of buddySecs){const r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid){id=s.id;break}}
-  if(id!==buddyCur){buddyCur=id;setBuddy(id)}}
-addEventListener("scroll",()=>{if(!buddyTick)buddyTick=requestAnimationFrame(buddyScan)},{passive:true});
-addEventListener("resize",buddyScan);buddyScan();
-if(!RM){(function blink(){const m=document.documentElement.getAttribute("data-buddy");
-  if(!document.hidden&&m!=="typing"){document.documentElement.classList.add("buddy-blink");setTimeout(()=>document.documentElement.classList.remove("buddy-blink"),170)}
-  setTimeout(blink,2800+Math.random()*3200)})()}
-$("#buddy").addEventListener("click",()=>{const m=document.documentElement.getAttribute("data-buddy");
-  document.documentElement.setAttribute("data-buddy",m==="glint"?"smile":"glint")});
-
-
-/* ---------- paleta Ctrl+K ---------- */
-let ITEMS=[];
-function buildItems(){const sec=tr("seção","section");
-  ITEMS=[[tr("Sobre","About"),"#sobre",sec],[tr("Projetos","Projects"),"#projetos",sec],[tr("Em produção","In production"),"#producao",sec],["Stack","#stack",sec],[tr("Atividade","Activity"),"#atividade",sec],[tr("Contato","Contact"),"#contato",sec]]
-  .concat(PROJ.map(p=>[p.name+" · "+p.repo,"p:"+p.id,tr("projeto","project")])).concat(SOC.map(s=>[s[2]+" @GaviCode",s[1],tr("rede","social")]))}
-buildItems();
-let sel=0,cur=[];
-function pal(on){$("#pal").classList.toggle("on",on);if(on){$("#pq").value="";list();$("#pq").focus()}}
-function list(){const q=$("#pq").value.toLowerCase();cur=ITEMS.filter(i=>i[0].toLowerCase().includes(q));sel=0;draw()}
-function draw(){$("#pl").innerHTML=cur.map((i,k)=>`<li class="${k===sel?"sel":""}" data-k="${k}">${i[0]}<small>${i[2]}</small></li>`).join("");
-  $$("#pl li").forEach(li=>li.onclick=()=>go(cur[+li.dataset.k]))}
-function go(i){pal(false);if(!i)return;if(i[1].startsWith("p:"))openProj(i[1].slice(2));else if(i[1].startsWith("#"))location.hash=i[1];else open(i[1],"_blank","noopener")}
-$("#pq").addEventListener("input",list);
-$("#pq").addEventListener("keydown",e=>{if(e.key==="ArrowDown"){sel=Math.min(sel+1,cur.length-1);draw();e.preventDefault()}
-  if(e.key==="ArrowUp"){sel=Math.max(sel-1,0);draw();e.preventDefault()}if(e.key==="Enter")go(cur[sel])});
-$("#kbtn").onclick=()=>pal(true);$("#pal").onclick=e=>{if(e.target.id==="pal")pal(false)};
-addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();pal(!$("#pal").classList.contains("on"))}
-  if(e.key==="Escape"){pal(false);closeProj()}});
-
-/* ---------- rolagem: revelar, progresso, menu ativo, números ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
-$$(".rv").forEach(el=>io.observe(el));
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$("#stats b, .st b").forEach(countUp);so.disconnect()}}),{threshold:.4});
-so.observe($(".stats"));
-addEventListener("scroll",()=>{const h=document.documentElement;$("#prog").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+"%";
-  let on="";$$("section[id]").forEach(s=>{if(s.getBoundingClientRect().top<140)on=s.id});
-  $$(".links a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+on))},{passive:true});
-if(location.hash.startsWith("#p="))setTimeout(()=>openProj(location.hash.slice(3)),4000);
-/* ---------- boot -> abertura ---------- */
-(function(){
-  const box=$("#boot"),log=$("#bootlog");let done=false;
-  async function heroIn(){
-    document.body.classList.remove("booting");document.body.classList.add("ready");
-    $("#n1").textContent="";$("#n2").textContent="";$("#b1").textContent="";$("#b2").textContent="";
-    await typeOn($("#n1"),"Gabriel",560);await typeOn($("#n2"),"Souza",460);
-    await typeOn($("#b1"),"GAVI",260);await typeOn($("#b2"),"CODE",300);
-    typer();glitchLoop()}
-  function finish(){if(done)return;done=true;box.classList.add("gone");heroIn()}
-  if(RM){box.style.display="none";done=true;document.body.classList.remove("booting");document.body.classList.add("ready");typer();return}
-  $("#skip").onclick=finish;box.addEventListener("click",finish);addEventListener("keydown",finish,{once:true});
-  $("#bw1").textContent="";$("#bw2").textContent="";
-  typeOn($("#bw1"),"GAVI",380).then(()=>typeOn($("#bw2"),"CODE",420));
-  const msgs=[["$","./gavicode --boot"]].concat((lang==="pt"?["núcleo neural iniciado","6 áreas mapeadas",PROJ.length+" projetos conectados","caminhos de luz ligados","sistema online"]:["neural core up","6 areas mapped",PROJ.length+" projects linked","light paths online","system online"]).map(m=>["ok",m]));
-  let i=0;const tm=setInterval(()=>{const m=msgs[i++];if(!m){clearInterval(tm);setTimeout(finish,250);return}
-    log.insertAdjacentHTML("beforeend",(m[0]==="$"?`<b>$</b> <u>${m[1]}</u>`:`[ <b>${m[0]}</b> ] ${m[1]}`)+"<br>");log.scrollTop=log.scrollHeight},420);
-  setTimeout(finish,3600);
-})();
-/* falha de tela (glitch) no sobrenome de tempos em tempos */
-function glitchLoop(){const g=$("#n2");if(RM||!g)return;(function k(){g.classList.add("on");setTimeout(()=>g.classList.remove("on"),460);setTimeout(k,4200+Math.random()*3000)})()}
-/* títulos das seções se decifram ao aparecer; links do menu embaralham no hover */
-const ho=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){decodeEl(e.target,700);ho.unobserve(e.target)}}),{threshold:.6});
-$$(".sh h2, .contact h2, .follow h3").forEach(h=>ho.observe(h));
-$$(".links a").forEach(a=>a.addEventListener("mouseenter",()=>typeOn(a,a.dataset.label,320)));
-
-/* ---------- troca de idioma ---------- */
-function setLang(l){if(l===lang)return;lang=l;try{localStorage.setItem("gv-lang",l)}catch(e){}
-  const u=new URL(location);u.searchParams.set("lang",l);history.replaceState(null,"",u);
-  paintStatic();renderFilters();renderGrid();quickKeys();buildItems();buddyCur="";buddyScan();
-  if($("#modal").classList.contains("on")){const id=(location.hash.match(/^#p=(.+)/)||[])[1];if(id)openProj(id)}
-  /* efeito: os textos visíveis se decifram na língua nova */
-  $$(".sh h2, .contact h2, .follow h3, .role, .lead, .links a, #lang").forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)decodeEl(el,520)})}
-$("#lang").addEventListener("click",()=>setLang(lang==="pt"?"en":"pt"));
-
-</script>
+<section class="emp"><h2>Para empresas, eu atendo pela GaviCode</h2><div><p>Lá o assunto é sistema pronto, feito sob medida para tirar trabalho manual de uma equipe. Aqui é o meu trabalho como profissional.</p><p><a class="bt amarelo" href="https://gavicode.com" target="_blank" rel="noopener">Conhecer a GaviCode</a></p></div></section>
+<section class="fim" id="contato">
+<h2 class="abre">Tem uma vaga ou um projeto? Me conta.</h2>
+<div><p>Procuro trabalho remoto em automação, back-end, infraestrutura ou privacidade e segurança. Falo português e uso inglês técnico.</p>
+<p class="acoes"><a class="bt" href="https://www.linkedin.com/in/gabrielvsouza/" target="_blank" rel="noopener">Falar no LinkedIn</a><a class="bt claro" href="mailto:gavicoding@gmail.com">gavicoding@gmail.com</a><button class="lig" type="button" data-copia="gavicoding@gmail.com" data-ok="E-mail copiado" data-erro="Não deu para copiar. O e-mail é" hidden>Copiar <span class="nq">e-mail</span></button></p>
+<p class="ouve" role="status"></p>
+<h3>Também estou em</h3><ul class="redes"><li><a href="https://github.com/gavicode" target="_blank" rel="noopener me" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li><li><a href="https://www.linkedin.com/in/gabrielvsouza/" target="_blank" rel="noopener me" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li><li><a href="https://www.youtube.com/@gavicode" target="_blank" rel="noopener me" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li><li><a href="https://gavicode.substack.com" target="_blank" rel="noopener me" aria-label="Substack" title="Substack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a></li><li><a href="https://www.instagram.com/gavicode/" target="_blank" rel="noopener me" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li><li><a href="https://x.com/gavicode" target="_blank" rel="noopener me" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li><li><a href="https://www.threads.com/@gavicode" target="_blank" rel="noopener me" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a></li><li><a href="https://www.tiktok.com/@gavicode" target="_blank" rel="noopener me" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li><li><a href="https://www.facebook.com/gavicode" target="_blank" rel="noopener me" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></li></ul></div>
+</section>
+</main>
+<footer class="rodape"><p>© 2026 Gabriel Souza. Sem framework e sem rastreador.</p><p><a href="#tecnologias">Tecnologias</a><a href="#caso">Casos</a><a href="#linguagens">Código</a><a href="#sistemas">Sistemas</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a><a href="privacidade/index.html">Privacidade</a><a href="termos/index.html">Termos</a></p></footer>
+<script src="assets/novo/site.js" defer></script>
 </body>
 </html>
