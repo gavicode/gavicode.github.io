@@ -1,11 +1,11 @@
 """Tecnologias, sistemas próprios e o segundo caso, em português e inglês."""
 
-SEM = ("Uso no trabalho ou em projeto fechado, então não tenho código aberto para mostrar.",
-       "I use it at work or in a closed project, so there is no open code to show.")
+SEM = ("Uso em produção.",
+       "I use it in production.")
 # grupo: (nome pt/en, [(tecnologia, destaque, onde pt, onde en)])
 TEC = [
  (("Linguagens", "Languages"), [
-  ("Python", 1, "Oito das minhas ferramentas abertas, como GaviTax, GaviMask e GaviSync, e os robôs do trabalho.", "Eight of my open tools, such as GaviTax, GaviMask and GaviSync, plus the robots I run at work."),
+  ("Python", 1, "Oito das minhas ferramentas abertas, como GaviTax, GaviMask e GaviSync, e os robôs em produção.", "Eight of my open tools, such as GaviTax, GaviMask and GaviSync, plus the robots I run in production."),
   ("TypeScript", 1, "GaviWatch, GaviCNPJ e o controle de cobranças da GaviCode.", "GaviWatch, GaviCNPJ and the GaviCode billing system."),
   ("SQL", 1, "GaviSQL: casos de SQL Server que resolvi, refeitos com dados inventados.", "GaviSQL: SQL Server cases I solved, rebuilt with made-up data."),
   ("PowerShell", 1, "GaviAccess, GaviHunt e GaviOps: auditoria e rotina de Windows.", "GaviAccess, GaviHunt and GaviOps: Windows auditing and routine work."),
@@ -16,15 +16,15 @@ TEC = [
  (("Servidores e nuvem", "Servers and cloud"), [
   ("Docker", 1, "GaviTax, GaviMask, GaviSync e GaviWatch já vêm prontos para rodar em container.", "GaviTax, GaviMask, GaviSync and GaviWatch come ready to run in a container."),
   ("Linux", 1, "O servidor onde rodam os meus sistemas, e os scripts do GaviOps para Debian e Ubuntu.", "The server that runs my systems, plus the GaviOps scripts for Debian and Ubuntu."),
-  ("Windows Server", 1, "Rotina do trabalho: servidores, acesso remoto e políticas.", "Everyday work: servers, remote access and policies."),
-  ("Active Directory", 0, "Contas, grupos e políticas no trabalho. A auditoria está aberta no GaviAccess.", "Accounts, groups and policies at work. The audit tool is open in GaviAccess."),
+  ("Windows Server", 1, "Rotina em produção: servidores, acesso remoto e políticas.", "Everyday production work: servers, remote access and policies."),
+  ("Active Directory", 0, "Contas, grupos e políticas em produção. A auditoria está aberta no GaviAccess.", "Accounts, groups and policies in production. The audit tool is open in GaviAccess."),
   ("GitHub Actions", 1, "Roda os testes das minhas ferramentas a cada mudança.", "Runs the tests of my tools on every change."),
   ("Nginx", 0, "Modelo com certificado dos dois lados no GaviOps.", "A template with certificates on both sides, in GaviOps."),
   ("systemd", 0, "Backup agendado do PostgreSQL no GaviOps.", "Scheduled PostgreSQL backup in GaviOps."),
   ("Cloudflare", 0, "Endereço e proteção do site da GaviCode.", "DNS and protection for the GaviCode site."),
   ("Google Cloud", 0, "Guia para rodar o GaviSync no Cloud Run.", "A guide to run GaviSync on Cloud Run."), ("Git", 0, "Esta página e as 14 ferramentas têm histórico no GitHub.", "This page and the 14 tools have their history on GitHub.")]),
  (("Dados", "Data"), [
-  ("SQL Server", 1, "O banco do trabalho: consulta lenta, trava e replicação.", "The database at work: slow queries, locks and replication."),
+  ("SQL Server", 1, "O banco em produção: consulta lenta, trava e replicação.", "The production database: slow queries, locks and replication."),
   ("PostgreSQL", 1, "Banco do controle de cobranças e o backup automático do GaviOps.", "The billing system database and the automatic backup in GaviOps."),
   ("MySQL", 0, "Um dos destinos do GaviSync.", "One of the targets of GaviSync."),
   ("SQLite", 0, "Um dos destinos do GaviSync.", "One of the targets of GaviSync."),
@@ -40,18 +40,18 @@ TEC = [
   ("WPF", 0, "As telas do GaviClean.", "The GaviClean screens."),
   ("Tailwind CSS", 0, *SEM), ("Prisma", 0, *SEM)]),
  (("Segurança e privacidade", "Security and privacy"), [
-  ("LGPD e GDPR", 1, "Encarregado de dados (DPO) no trabalho, e conformidade em empresas e igrejas. O registro de tratamento está aberto no GaviLGPD.", "Data protection officer (DPO) at work, and compliance for companies and churches. The processing record tool is open in GaviLGPD."),
-  ("OWASP Top 10", 1, "Testes no trabalho, com plano de correção.", "Testing at work, with a fix plan."),
+  ("LGPD e GDPR", 1, "Encarregado de dados (DPO), e conformidade em empresas e igrejas. O registro de tratamento está aberto no GaviLGPD.", "Data protection officer (DPO), and compliance for companies and churches. The processing record tool is open in GaviLGPD."),
+  ("OWASP Top 10", 1, "Testes em sistemas em produção, com plano de correção.", "Security testing on production systems, with a fix plan."),
   ("MITRE ATT&CK", 0, "O GaviHunt procura esses sinais de ataque nos logs do Windows.", "GaviHunt looks for these signs of attack in Windows logs."),
   ("Análise de incidente", 0, "Leitura de logs do Windows no GaviHunt, sem alterar nada.", "Reading Windows logs in GaviHunt, without changing anything."),
   ("DKIM, SPF e DMARC", 0, "E-mail do domínio da GaviCode.", "Email of the GaviCode domain."),
-  ("Acesso mínimo", 0, "Acesso ao banco com prazo e aprovação, no trabalho.", "Database access with an end time and approval, at work."),
+  ("Acesso mínimo", 0, "Acesso ao banco com prazo e aprovação, em produção.", "Database access with an end time and approval, in production."),
   ("MCP", 0, "O GaviShield-AI confere a configuração que os agentes de IA leem.", "GaviShield-AI checks the configuration that AI agents read."),
   ("ClamAV", 0, *SEM)]),
  (("Produto e operação", "Product and operations"), [
   ("Product Owner", 1, "Requisitos, homologação, virada de sistema e treinamento.", "Requirements, acceptance tests, system cutover and training."),
   ("ERP", 0, "Implantação de sistema de gestão, com as duas versões rodando em paralelo.", "Business system rollout, with both versions running in parallel."),
-  ("NF-e", 0, "GaviNota e GaviTax, e a entrada automática de notas no trabalho.", "GaviNota and GaviTax, plus automatic invoice intake at work."),
+  ("NF-e", 0, "GaviNota e GaviTax, e a entrada automática de notas em produção.", "GaviNota and GaviTax, plus automatic invoice intake in production."),
   ("GLPI e ITSM", 0, "Central de chamados: robô que busca imagens das câmeras e a limpeza de 109 mil chamados antigos.", "Help desk: the robot that fetches camera footage and the cleanup of 109 thousand old tickets."),
   ("Agentes de IA", 0, "A GaviMedia prepara os posts das minhas redes, e eu aprovo.", "GaviMedia prepares the posts for my networks, and I approve them."),
   ("Kanban", 0, *SEM)]),
@@ -78,7 +78,7 @@ MAIS = {
        ("GaviMedia", "Uma equipe de agentes de IA acha a notícia, escreve, faz a arte e adapta para cada rede. Nenhum post sai sem a minha aprovação.", "No ar, nas minhas redes"),
        ("Painel central", "Todos os meus sistemas numa tela só: o que está no ar, o que caiu e o que precisa de mim.", "Em uso, só para mim"),
        ("Torre GaviCode", "A empresa em 3D, num prédio que vai dar para visitar. Cada andar é um setor, e o pedido passa de mesa em mesa.", "Em construção")],
-  sis_o=[("Controle de cobranças", "Contas da pessoa, da família e da empresa, com cobrança por Pix e boleto.", "Em teste, ainda fechado"),
+  sis_o=[("Controle de cobranças", "Contas da pessoa, da família e da empresa, com cobrança por Pix e boleto.", "Em fase de testes"),
          ("GaviSec", "Varre os meus sistemas atrás de falha e avisa o que consertar.", "Em uso, só nos meus sistemas"),
          ("Site da GaviCode", "A página da empresa, com o que ela faz e como falar com ela.", "No ar")],
   media=["Notícia", "Reels", "Feed", "X", "Newsletter", "Shorts"], central=["Agenda", "Financeiro", "Redes", "Site"], dias=["seg", "ter", "qua", "qui", "sex"],
@@ -88,7 +88,7 @@ MAIS = {
   nt="As notas que ninguém precisa mais procurar: caso de Gabriel Souza",
   nd="Como a entrada de mais de 40 mil notas fiscais por mês passou de varredura manual para ciclos de 10 minutos.",
   nh="A nota que faltava", nl="Mais de 40 mil notas por mês entravam com ajuda manual. Hoje a conferência roda sozinha.",
-  nf=[("Meu papel", "Análise e código"), ("Usei", "Python, SQL Server, OData e e-mail"), ("Situação", "Em produção, com código fechado")],
+  nf=[("Meu papel", "Análise e código"), ("Usei", "Python, SQL Server, OData e e-mail"), ("Situação", "Em produção")],
   n_dor=["Os arquivos das notas dos fornecedores chegavam por e-mail, e algumas travavam na importação do sistema de gestão.",
          "Uma ferramenta antiga obrigava alguém a escolher datas e reprocessar mais de 40 mil notas por mês. Nota faltando só aparecia na rodada manual seguinte."],
   n_fiz=[("Um programa que não desliga", "Ele lê o e-mail, destrava a nota parada na importação e puxa as novas a cada 10 minutos."),
@@ -117,7 +117,7 @@ MAIS = {
        ("GaviMedia", "A team of AI agents finds the news, writes, makes the art and adapts it to each network. No post goes out without my approval.", "Live, on my own networks"),
        ("Central dashboard", "All my systems on one screen: what is up, what went down and what needs me.", "In use, only by me"),
        ("GaviCode Tower", "The company in 3D, in a building you will be able to visit. Each floor is a department, and a request goes from desk to desk.", "Under construction")],
-  sis_o=[("Billing control", "Money management for people, families and companies, with Pix and bank slip billing.", "In testing, still closed"),
+  sis_o=[("Billing control", "Money management for people, families and companies, with Pix and bank slip billing.", "In testing"),
          ("GaviSec", "Scans my systems for flaws and tells me what to fix.", "In use, only on my systems"),
          ("GaviCode site", "The company page: what it does and how to reach it.", "Live")],
   media=["News", "Reels", "Feed", "X", "Newsletter", "Shorts"], central=["Booking", "Finance", "Social", "Site"], dias=["Mon", "Tue", "Wed", "Thu", "Fri"],
@@ -127,7 +127,7 @@ MAIS = {
   nt="The invoices nobody has to hunt for: a case by Gabriel Souza",
   nd="How the intake of over 40 thousand invoices a month went from a manual sweep to 10-minute cycles.",
   nh="The missing invoice", nl="Over 40 thousand invoices a month needed manual help to get in. Now the check runs on its own.",
-  nf=[("My role", "Analysis and code"), ("I used", "Python, SQL Server, OData and email"), ("Status", "In production, closed source")],
+  nf=[("My role", "Analysis and code"), ("I used", "Python, SQL Server, OData and email"), ("Status", "In production")],
   n_dor=["Supplier invoice files arrived by email, and some got stuck while being imported into the business system.",
          "An old tool made someone pick dates and reprocess over 40 thousand invoices a month. A missing one only showed up on the next manual run."],
   n_fiz=[("A program that stays on", "It reads the email, frees the invoice stuck in the import and pulls new ones every 10 minutes."),
